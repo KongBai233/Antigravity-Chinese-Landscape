@@ -4,7 +4,7 @@
   "description": "以北宋王希孟《千里江山图》为灵感的昼夜双模式青绿山水主题插件与可交互赏画侧边栏：昼为宋绢石青石绿「青绿晴岚」，夜为靛青泥金「靛青星河」，包含动态壁纸、输入栏青绿近景与侧边栏长卷漫游、动态青绿档位条、自定义钤印及雅乐音效。",
   "version": "1.0.0",
   "author": "KongBai233",
-  "repository": "https://github.com/KongBai233/Fuchun-Shanju",
+  "repository": "https://github.com/KongBai233/Antigravity-Chinese-Landscape",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "在侧边栏打开《千里江山图》互动赏画长卷",

@@ -48,8 +48,8 @@
 ### 一键安装全部两套插件（推荐）
 
 ```bash
-git clone https://github.com/KongBai233/Fuchun-Shanju.git
-cd Fuchun-Shanju
+git clone https://github.com/KongBai233/Antigravity-Chinese-Landscape.git
+cd Antigravity-Chinese-Landscape
 ./install.sh
 ```
 
@@ -72,7 +72,7 @@ cd Fuchun-Shanju
 ## 仓库结构
 
 ```text
-Fuchun-Shanju/
+Antigravity-Chinese-Landscape/
 ├── README.md                          # 合集说明与双卷视觉预览
 ├── install.sh                         # 一键安装脚本（支持全装或单装）
 └── plugins/
