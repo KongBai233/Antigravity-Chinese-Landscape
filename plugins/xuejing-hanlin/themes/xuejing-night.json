@@ -1,0 +1,62 @@
+{
+  "id": "xuejing-night",
+  "label": "雪景寒林",
+  "mode": "dark",
+  "seeds": {
+    "background": "#101922",
+    "foreground": "#E4ECF0",
+    "primary": "#EA9F50",
+    "primaryForeground": "#101922",
+    "codeForeground": "#F0B670",
+    "sidebar": "#0C131A",
+    "card": "#17232FB8",
+    "homeGlow": "#EA9F5026",
+    "border": "#E4ECF01E",
+    "cardBorder": "#8EB2C838",
+    "link": "#7EC2E4",
+    "success": "#74C4A4",
+    "warning": "#EEAE58",
+    "error": "#E87D70",
+    "sidebarStrong": "#080E14",
+    "cardStrong": "#1D2B39",
+    "borderStrong": "#E4ECF03C",
+    "cardBorderStrong": "#EA9F505A"
+  },
+  "syntax": {
+    "comment": "#8296A6",
+    "punctuation": "#A4B4C0",
+    "property": "#7CC4CE",
+    "deleted": "#E87D70",
+    "inserted": "#74C4A4",
+    "tag": "#E69280",
+    "constant": "#EEB466",
+    "number": "#F0AE5A",
+    "string": "#86CAA8",
+    "attrName": "#DCB278",
+    "builtin": "#7EC0E6",
+    "operator": "#C2CED6",
+    "variable": "#E2EBF0",
+    "attrValue": "#86CAA8",
+    "keyword": "#DF98AE",
+    "function": "#82C4E8",
+    "className": "#F2C074",
+    "regex": "#E8986E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/xuejing-night-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/xuejing-night-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chatColumn": {
+      "src": "assets/xuejing-night-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

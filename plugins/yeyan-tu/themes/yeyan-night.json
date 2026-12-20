@@ -1,0 +1,62 @@
+{
+  "id": "yeyan-night",
+  "label": "韩熙载夜宴",
+  "mode": "dark",
+  "seeds": {
+    "background": "#17140F",
+    "foreground": "#EAE1D0",
+    "primary": "#E8A84E",
+    "primaryForeground": "#17140F",
+    "codeForeground": "#F0BA6E",
+    "sidebar": "#110F0B",
+    "card": "#221D16BC",
+    "homeGlow": "#E8A84E2A",
+    "border": "#EAE1D01E",
+    "cardBorder": "#E09F483C",
+    "link": "#7EC0AE",
+    "success": "#7CC294",
+    "warning": "#EEB254",
+    "error": "#E87A6A",
+    "sidebarStrong": "#0C0A07",
+    "cardStrong": "#28221A",
+    "borderStrong": "#EAE1D03C",
+    "cardBorderStrong": "#E8A84E62"
+  },
+  "syntax": {
+    "comment": "#968C7C",
+    "punctuation": "#B2A794",
+    "property": "#7EC0AE",
+    "deleted": "#E87A6A",
+    "inserted": "#7CC294",
+    "tag": "#E6907C",
+    "constant": "#EEB866",
+    "number": "#F0B25A",
+    "string": "#8EC69C",
+    "attrName": "#DFB474",
+    "builtin": "#82B8CC",
+    "operator": "#CCC0AC",
+    "variable": "#EAE1D0",
+    "attrValue": "#8EC69C",
+    "keyword": "#E2949C",
+    "function": "#86BED2",
+    "className": "#F2C474",
+    "regex": "#E8986E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/yeyan-night-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/yeyan-night-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chatColumn": {
+      "src": "assets/yeyan-night-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

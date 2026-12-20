@@ -1,0 +1,14 @@
+{
+  "name": "ruihe-tu",
+  "displayName": "瑞鹤图",
+  "description": "以北宋宋徽宗《瑞鹤图》为灵感的极简天青釉昼夜主题与可交互赏画侧边栏：昼为汝窑天青「天青祥鹤」，夜为深靛月空「月夜盘鹤」，含宣德门殿脊输入栏动态近景与侧边栏祥云飞鹤长卷。",
+  "version": "1.0.0",
+  "author": "KongBai233",
+  "repository": "https://github.com/KongBai233/Antigravity-Chinese-Landscape",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "在侧边栏打开《瑞鹤图》互动赏画长卷",
+    "以月夜星河意境展开《瑞鹤图》，聚焦宣德门双鹤",
+    "带我赏析宋徽宗《瑞鹤图》的工笔构图与瘦金题跋"
+  ]
+}

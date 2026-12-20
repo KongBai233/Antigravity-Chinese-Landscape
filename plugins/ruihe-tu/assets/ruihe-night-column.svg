@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="rhNE" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2B964" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#E2B964" stop-opacity="0.16"/>
+      <stop offset="88%" stop-color="#E2B964" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E2B964" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rhNL" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2C2" stop-opacity="0.90"/>
+      <stop offset="35%" stop-color="#EBB454" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#C88228" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rhNS" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF8D4" stop-opacity="0.98"/>
+      <stop offset="40%" stop-color="#F0BC5E" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#D89A3C" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .rn-l { animation: rnLP 4.8s ease-in-out infinite; }
+      .rn-s1 { animation: rnSA 10s ease-in-out infinite; }
+      .rn-s2 { animation: rnSB 12.5s ease-in-out 2s infinite; }
+      .rn-cr { animation: rnCF 30s linear infinite; }
+      @keyframes rnLP { 0%, 100% { opacity: 0.60; } 50% { opacity: 1.0; } }
+      @keyframes rnSA { 0% { transform: translate(0px, 16px); opacity: 0.08; } 35% { opacity: 0.96; } 70% { transform: translate(12px, -38px); opacity: 0.68; } 100% { transform: translate(-4px, -68px); opacity: 0.04; } }
+      @keyframes rnSB { 0% { transform: translate(0px, 14px); opacity: 0.10; } 40% { transform: translate(-11px, -24px); opacity: 0.92; } 75% { opacity: 0.58; } 100% { transform: translate(7px, -62px); opacity: 0.04; } }
+      @keyframes rnCF { 0% { transform: translate(35px, 10px); opacity: 0; } 12% { opacity: 0.65; } 85% { opacity: 0.55; } 100% { transform: translate(-260px, -30px); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .rn-l, .rn-s1, .rn-s2, .rn-cr { animation: none !important; } }
+    </style>
+  </defs>
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#rhNE)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#rhNE)"/>
+  <svg x="0" y="720" width="1000" height="280" viewBox="0 0 960 270" preserveAspectRatio="xMidYMax meet">
+    <!-- Moonlit Xuanhe roof ridge silhouette with gold-leaf rim -->
+    <g opacity="0.80">
+      <path d="M 270 184 Q 480 156 690 184 L 720 198 Q 480 176 240 198 Z" fill="#1C2B3B" stroke="#364F68" stroke-width="1"/>
+      <path d="M 308 164 Q 480 154 652 164" fill="none" stroke="#E2B964" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+      <circle class="rn-l" cx="272" cy="192" r="24" fill="url(#rhNL)"/>
+      <circle class="rn-l" cx="688" cy="192" r="24" fill="url(#rhNL)"/>
+      <circle cx="272" cy="192" r="2.5" fill="#FFF4C8"/>
+      <circle cx="688" cy="192" r="2.5" fill="#FFF4C8"/>
+    </g>
+    <g class="rn-cr" fill="none" stroke="#E8EFF4" stroke-width="1.9" stroke-linecap="round">
+      <path d="M 605 106 Q 617 94 629 104 Q 641 94 653 106"/>
+      <path d="M 668 120 Q 678 110 688 118 Q 698 110 708 120" stroke-width="1.5"/>
+    </g>
+    <circle class="rn-s1" cx="220" cy="158" r="3.8" fill="url(#rhNS)"/>
+    <circle class="rn-s2" cx="355" cy="144" r="4.2" fill="url(#rhNS)"/>
+    <circle class="rn-s1" cx="480" cy="134" r="4.4" fill="url(#rhNS)"/>
+    <circle class="rn-s2" cx="605" cy="146" r="4.0" fill="url(#rhNS)"/>
+    <circle class="rn-s1" cx="740" cy="156" r="3.8" fill="url(#rhNS)"/>
+    <circle class="rn-s2" cx="415" cy="116" r="3.4" fill="url(#rhNS)"/>
+    <circle class="rn-s1" cx="545" cy="114" r="3.4" fill="url(#rhNS)"/>
+  </svg>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "id": "ruihe-night",
+  "label": "瑞鹤图",
+  "mode": "dark",
+  "seeds": {
+    "background": "#101823",
+    "foreground": "#E8EEF0",
+    "primary": "#E2B964",
+    "primaryForeground": "#101823",
+    "codeForeground": "#88CED4",
+    "sidebar": "#0C131C",
+    "card": "#162230B8",
+    "homeGlow": "#E2B96426",
+    "border": "#E8EEF01E",
+    "cardBorder": "#E2B96438",
+    "link": "#82C8E4",
+    "success": "#74C6A4",
+    "warning": "#E8BC62",
+    "error": "#E87D72",
+    "sidebarStrong": "#080E16",
+    "cardStrong": "#1B2939",
+    "borderStrong": "#E8EEF03A",
+    "cardBorderStrong": "#E2B9645C"
+  },
+  "syntax": {
+    "comment": "#8498A8",
+    "punctuation": "#A8B6C0",
+    "property": "#7CC8CE",
+    "deleted": "#E87D72",
+    "inserted": "#74C6A4",
+    "tag": "#E49486",
+    "constant": "#E8BE6E",
+    "number": "#ECBA64",
+    "string": "#88CCA8",
+    "attrName": "#DCB67A",
+    "builtin": "#7EC2E6",
+    "operator": "#C8D0D4",
+    "variable": "#E6ECEF",
+    "attrValue": "#88CCA8",
+    "keyword": "#E09AB0",
+    "function": "#84C6E8",
+    "className": "#F0CA7C",
+    "regex": "#E69E76"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/ruihe-night-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/ruihe-night-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chatColumn": {
+      "src": "assets/ruihe-night-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

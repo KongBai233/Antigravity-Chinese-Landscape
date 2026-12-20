@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="xjDE" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A5D6A" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#4A5D6A" stop-opacity="0.18"/>
+      <stop offset="88%" stop-color="#4A5D6A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#4A5D6A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="xjPeak" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#536570" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E8EDF0" stop-opacity="0.02"/>
+    </linearGradient>
+    <style>
+      .xd-sf1 { animation: xdS 12s linear infinite; }
+      .xd-sf2 { animation: xdS 15s linear 4s infinite; }
+      .xd-boat { animation: xdB 8s ease-in-out infinite; }
+      @keyframes xdS { 0% { transform: translate(0px, -10px); opacity: 0; } 15% { opacity: 0.72; } 85% { opacity: 0.55; } 100% { transform: translate(-24px, 120px); opacity: 0; } }
+      @keyframes xdB { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(8px, -2px); } }
+      @media (prefers-reduced-motion: reduce) { .xd-sf1, .xd-sf2, .xd-boat { animation: none !important; } }
+    </style>
+  </defs>
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#xjDE)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#xjDE)"/>
+  <svg x="944" y="18" width="44" height="44" viewBox="0 0 44 44" preserveAspectRatio="xMaxYMin meet">
+    <g opacity="0.40" fill="none" stroke="#9C322A" stroke-width="1.6" stroke-linecap="round">
+      <rect x="10" y="10" width="22" height="22" rx="3"/>
+      <path d="M16 15 H26 M21 15 V27 M16 21 H26"/>
+    </g>
+  </svg>
+  <!-- Bottom-anchored snowy Song crags, cold winter pine & lone snowy skiff -->
+  <svg x="0" y="720" width="1000" height="280" viewBox="0 0 960 270" preserveAspectRatio="xMidYMax meet">
+    <path d="M 0 184 Q 88 112 182 146 Q 272 104 375 162 Q 490 184 615 162 Q 730 108 835 138 Q 905 112 960 152 L 960 270 L 0 270 Z" fill="url(#xjPeak)"/>
+    <!-- Gnarled frosted winter pine on right shoulder -->
+    <g opacity="0.44" fill="none" stroke="#2D3A42" stroke-linecap="round">
+      <path d="M 852 190 Q 842 156 822 136 Q 802 126 782 132" stroke-width="2.4"/>
+      <path d="M 834 148 Q 852 132 872 136" stroke-width="1.8"/>
+      <ellipse cx="798" cy="130" rx="18" ry="4.5" fill="#FFFFFF" stroke="none" opacity="0.72"/>
+      <ellipse cx="860" cy="134" rx="14" ry="4.0" fill="#FFFFFF" stroke="none" opacity="0.68"/>
+    </g>
+    <!-- Lone cloaked fisherman skiff (寒江独钓) -->
+    <g class="xd-boat" opacity="0.50">
+      <path d="M 548 178 Q 578 186 614 177 L 606 183 Q 578 189 556 183 Z" fill="#2F3B42"/>
+      <path d="M 562 175 L 570 175 L 566 170 Z" fill="#2F3B42"/>
+      <path d="M 576 178 Q 586 168 598 177 Z" fill="#8A9AA4"/>
+      <circle cx="569" cy="178" r="2.2" fill="#B8432E"/>
+    </g>
+    <!-- Falling snow specks -->
+    <circle class="xd-sf1" cx="240" cy="85" r="2.6" fill="#FFFFFF"/>
+    <circle class="xd-sf2" cx="420" cy="75" r="2.4" fill="#FFFFFF"/>
+    <circle class="xd-sf1" cx="620" cy="80" r="2.8" fill="#FFFFFF"/>
+    <circle class="xd-sf2" cx="760" cy="90" r="2.4" fill="#FFFFFF"/>
+  </svg>
+</svg>

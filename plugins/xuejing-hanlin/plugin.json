@@ -1,0 +1,14 @@
+{
+  "name": "xuejing-hanlin",
+  "displayName": "雪景寒林",
+  "description": "以北宋范宽《雪景寒林图》为灵感的冬日雪境昼夜主题与可交互赏画侧边栏：昼为冷白古绢「寒林飞雪」，夜为墨蓝孤灯「雪夜炉火」，含寒江独钓输入栏动态飘雪近景与侧边栏冬雪长卷。",
+  "version": "1.0.0",
+  "author": "KongBai233",
+  "repository": "https://github.com/KongBai233/Antigravity-Chinese-Landscape",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "在侧边栏打开《雪景寒林图》互动赏画长卷",
+    "以墨蓝雪夜意境展开《雪景寒林图》，聚焦寒江炉火",
+    "带我赏析范宽《雪景寒林图》的雨点皴与冬日山川气韵"
+  ]
+}

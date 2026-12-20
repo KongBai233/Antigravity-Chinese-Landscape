@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="yyNE" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E4A850" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#E4A850" stop-opacity="0.18"/>
+      <stop offset="88%" stop-color="#E4A850" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E4A850" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="yyNL" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2C2" stop-opacity="0.92"/>
+      <stop offset="32%" stop-color="#EEAA46" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#C86A24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="yyNS" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF6CA" stop-opacity="0.98"/>
+      <stop offset="40%" stop-color="#EEAC4C" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#C86A24" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .yn-c1 { transform-origin: 120px 146px; animation: ynCP 4.0s ease-in-out infinite; }
+      .yn-c2 { transform-origin: 840px 146px; animation: ynCP 4.5s ease-in-out 1.1s infinite; }
+      .yn-s1 { animation: ynSA 9.5s ease-in-out infinite; }
+      .yn-s2 { animation: ynSB 12s ease-in-out 2s infinite; }
+      @keyframes ynCP { 0%, 100% { opacity: 0.64; transform: scale(0.92); } 50% { opacity: 1.0; transform: scale(1.18); } }
+      @keyframes ynSA { 0% { transform: translate(0px, 16px); opacity: 0.08; } 35% { opacity: 0.96; } 70% { transform: translate(11px, -36px); opacity: 0.68; } 100% { transform: translate(-4px, -66px); opacity: 0.04; } }
+      @keyframes ynSB { 0% { transform: translate(0px, 14px); opacity: 0.10; } 40% { transform: translate(-10px, -24px); opacity: 0.92; } 75% { opacity: 0.56; } 100% { transform: translate(7px, -60px); opacity: 0.04; } }
+      @media (prefers-reduced-motion: reduce) { .yn-c1, .yn-c2, .yn-s1, .yn-s2 { animation: none !important; } }
+    </style>
+  </defs>
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#yyNE)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#yyNE)"/>
+  <svg x="0" y="720" width="1000" height="280" viewBox="0 0 960 270" preserveAspectRatio="xMidYMax meet">
+    <!-- Gold-trimmed black lacquer folding screen corners -->
+    <g opacity="0.34" fill="none" stroke="#C8964A" stroke-width="1.4">
+      <rect x="52" y="128" width="60" height="82" rx="2"/>
+      <rect x="848" y="128" width="60" height="82" rx="2"/>
+    </g>
+    <!-- Twin tall glowing red palace candles flanking the composer -->
+    <g>
+      <rect x="117" y="152" width="6" height="26" rx="1.5" fill="#B63A2C"/>
+      <path d="M 112 178 H 128 M 120 178 V 202" stroke="#8C6438" stroke-width="2"/>
+      <circle class="yn-c1" cx="120" cy="146" r="34" fill="url(#yyNL)"/>
+      <ellipse cx="120" cy="146" rx="2.6" ry="5.0" fill="#FFF3C2"/>
+
+      <rect x="837" y="152" width="6" height="26" rx="1.5" fill="#B63A2C"/>
+      <path d="M 832 178 H 848 M 840 178 V 202" stroke="#8C6438" stroke-width="2"/>
+      <circle class="yn-c2" cx="840" cy="146" r="34" fill="url(#yyNL)"/>
+      <ellipse cx="840" cy="146" rx="2.6" ry="5.0" fill="#FFF3C2"/>
+    </g>
+    <!-- Rising warm golden embers above the composer -->
+    <circle class="yn-s1" cx="180" cy="154" r="3.8" fill="url(#yyNS)"/>
+    <circle class="yn-s2" cx="310" cy="160" r="3.6" fill="url(#yyNS)"/>
+    <circle class="yn-s1" cx="465" cy="156" r="4.0" fill="url(#yyNS)"/>
+    <circle class="yn-s2" cx="635" cy="160" r="3.6" fill="url(#yyNS)"/>
+    <circle class="yn-s1" cx="775" cy="152" r="4.0" fill="url(#yyNS)"/>
+    <circle class="yn-s2" cx="390" cy="128" r="3.2" fill="url(#yyNS)"/>
+    <circle class="yn-s1" cx="560" cy="126" r="3.2" fill="url(#yyNS)"/>
+  </svg>
+</svg>

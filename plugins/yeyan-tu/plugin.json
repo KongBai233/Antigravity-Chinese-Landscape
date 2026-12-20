@@ -1,0 +1,14 @@
+{
+  "name": "yeyan-tu",
+  "displayName": "韩熙载夜宴",
+  "description": "以五代顾闳中《韩熙载夜宴图》为灵感的暗黑雅集昼夜主题与可交互赏画侧边栏：昼为古绢屏风「素绢雅集」，夜为黑漆红烛「朱漆烛影」，含屏风烛火输入栏动态近景与侧边栏五幕夜宴赏画。",
+  "version": "1.0.0",
+  "author": "KongBai233",
+  "repository": "https://github.com/KongBai233/Antigravity-Chinese-Landscape",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "在侧边栏打开《韩熙载夜宴图》互动赏画长卷",
+    "以红烛夜宴意境展开《韩熙载夜宴图》，聚焦琵琶听乐",
+    "带我赏析顾闳中《韩熙载夜宴图》的屏风叙事与人物神态"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "scroll": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/bin/ruihe-scroll-server.py",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

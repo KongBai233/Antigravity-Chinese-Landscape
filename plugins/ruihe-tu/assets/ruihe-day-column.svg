@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="rhDE" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E6268" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#3E6268" stop-opacity="0.18"/>
+      <stop offset="88%" stop-color="#3E6268" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3E6268" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rhCM" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7F5EA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F7F5EA" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .rh-cl { animation: rhCB 28s ease-in-out infinite; }
+      .rh-cr1 { animation: rhCF1 26s linear infinite; }
+      .rh-cr2 { animation: rhCF2 32s linear 5s infinite; }
+      @keyframes rhCB { 0%, 100% { transform: translateX(-26px); opacity: 0.48; } 50% { transform: translateX(32px); opacity: 0.86; } }
+      @keyframes rhCF1 { 0% { transform: translate(35px, 12px); opacity: 0; } 12% { opacity: 0.68; } 85% { opacity: 0.56; } 100% { transform: translate(-260px, -34px); opacity: 0; } }
+      @keyframes rhCF2 { 0% { transform: translate(-25px, 8px); opacity: 0; } 15% { opacity: 0.60; } 85% { opacity: 0.50; } 100% { transform: translate(240px, -28px); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .rh-cl, .rh-cr1, .rh-cr2 { animation: none !important; } .rh-cr1, .rh-cr2 { opacity: 0.45; } }
+    </style>
+  </defs>
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#rhDE)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#rhDE)"/>
+  <svg x="944" y="18" width="44" height="44" viewBox="0 0 44 44" preserveAspectRatio="xMaxYMin meet">
+    <g opacity="0.42" fill="none" stroke="#A6352A" stroke-width="1.6" stroke-linecap="round">
+      <rect x="10" y="10" width="22" height="22" rx="3"/>
+      <path d="M15 16 H27 M21 14 V26 M16 21 H26"/>
+    </g>
+  </svg>
+  <!-- Bottom-anchored Xuanhe Palace Gate vermilion-gold roof ridge + wheeling cranes -->
+  <svg x="0" y="720" width="1000" height="280" viewBox="0 0 960 270" preserveAspectRatio="xMidYMax meet">
+    <ellipse class="rh-cl" cx="480" cy="186" rx="340" ry="30" fill="url(#rhCM)"/>
+    <!-- Curved Song palace roof ridge (宣德门殿脊) -->
+    <g opacity="0.46">
+      <path d="M 270 184 Q 480 156 690 184 L 720 198 Q 480 176 240 198 Z" fill="#A63D30"/>
+      <path d="M 308 164 Q 480 154 652 164" fill="none" stroke="#C89B42" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Twin golden chiwen ridge finials -->
+      <path d="M 304 166 Q 300 150 314 152 Q 318 160 312 166 Z" fill="#C89B42"/>
+      <path d="M 656 166 Q 660 150 646 152 Q 642 160 648 166 Z" fill="#C89B42"/>
+      <!-- Two perched white cranes -->
+      <circle cx="310" cy="144" r="3" fill="#FAF8F0"/>
+      <path d="M 310 147 V 153 M 310 143 L 316 141" stroke="#2D383A" stroke-width="1.2"/>
+      <circle cx="650" cy="144" r="3" fill="#FAF8F0"/>
+      <path d="M 650 147 V 153 M 650 143 L 644 141" stroke="#2D383A" stroke-width="1.2"/>
+    </g>
+    <!-- Gliding white cranes above the composer -->
+    <g class="rh-cr1" fill="none" stroke="#FAF8F0" stroke-width="2.0" stroke-linecap="round">
+      <path d="M 610 108 Q 622 96 634 106 Q 646 96 658 108"/>
+      <path d="M 672 122 Q 682 112 692 120 Q 702 112 712 122" stroke-width="1.6"/>
+    </g>
+    <g class="rh-cr2" fill="none" stroke="#FAF8F0" stroke-width="1.8" stroke-linecap="round">
+      <path d="M 280 116 Q 290 106 300 114 Q 310 106 320 116"/>
+    </g>
+  </svg>
+</svg>

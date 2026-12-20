@@ -1,0 +1,62 @@
+{
+  "id": "ruihe-day",
+  "label": "瑞鹤图",
+  "mode": "light",
+  "seeds": {
+    "background": "#CAD5CD",
+    "foreground": "#162224",
+    "primary": "#9E352A",
+    "primaryForeground": "#FAF7F0",
+    "codeForeground": "#8E2E24",
+    "sidebar": "#BFCBC3",
+    "card": "#DDE6E0A8",
+    "homeGlow": "#9E352A1C",
+    "border": "#26404426",
+    "cardBorder": "#36565C40",
+    "link": "#1A515E",
+    "success": "#1F5D46",
+    "warning": "#7D4C12",
+    "error": "#9E2E24",
+    "sidebarStrong": "#B4C2B9",
+    "cardStrong": "#E2EBE5",
+    "borderStrong": "#26404448",
+    "cardBorderStrong": "#36565C64"
+  },
+  "syntax": {
+    "comment": "#485C5E",
+    "punctuation": "#3B4F52",
+    "property": "#18505C",
+    "deleted": "#9E2E24",
+    "inserted": "#1F5D46",
+    "tag": "#922F26",
+    "constant": "#784610",
+    "number": "#7E480E",
+    "string": "#1E5B42",
+    "attrName": "#664516",
+    "builtin": "#1A4D66",
+    "operator": "#435252",
+    "variable": "#1A282B",
+    "attrValue": "#1E5B42",
+    "keyword": "#7C2D42",
+    "function": "#194B64",
+    "className": "#754410",
+    "regex": "#8E3422"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/ruihe-day-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/ruihe-day-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chatColumn": {
+      "src": "assets/ruihe-day-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

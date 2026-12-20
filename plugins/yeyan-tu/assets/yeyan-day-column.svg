@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="yyDE" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7B5634" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#7B5634" stop-opacity="0.22"/>
+      <stop offset="88%" stop-color="#7B5634" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7B5634" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .yy-smoke { animation: yySm 12s ease-in-out infinite; }
+      @keyframes yySm { 0%, 100% { transform: translateY(6px); opacity: 0.24; } 50% { transform: translateY(-16px); opacity: 0.56; } }
+      @media (prefers-reduced-motion: reduce) { .yy-smoke { animation: none !important; } }
+    </style>
+  </defs>
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#yyDE)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#yyDE)"/>
+  <svg x="944" y="18" width="44" height="44" viewBox="0 0 44 44" preserveAspectRatio="xMaxYMin meet">
+    <g opacity="0.44" fill="none" stroke="#9C3226" stroke-width="1.6" stroke-linecap="round">
+      <rect x="10" y="10" width="22" height="22" rx="3"/>
+      <path d="M15 15 H27 M15 21 H27 M21 15 V27"/>
+    </g>
+  </svg>
+  <!-- Bottom-anchored Five Dynasties folding screen corners + pipa & incense burner -->
+  <svg x="0" y="720" width="1000" height="280" viewBox="0 0 960 270" preserveAspectRatio="xMidYMax meet">
+    <!-- Subtle lacquer folding screen frames flanking the composer -->
+    <g opacity="0.26" fill="none" stroke="#5C4026" stroke-width="2">
+      <rect x="52" y="128" width="66" height="82" rx="2"/>
+      <rect x="122" y="136" width="58" height="74" rx="2"/>
+      <rect x="842" y="128" width="66" height="82" rx="2"/>
+      <rect x="780" y="136" width="58" height="74" rx="2"/>
+    </g>
+    <!-- Antique incense burner + curling smoke on right shoulder -->
+    <g opacity="0.44">
+      <ellipse cx="810" cy="186" rx="14" ry="5" fill="#6E4E30"/>
+      <path d="M 800 186 L 804 196 H 816 L 820 186 Z" fill="#5A3E24"/>
+      <path class="yy-smoke" d="M 810 176 Q 800 156 814 138 Q 824 122 808 104" fill="none" stroke="#7A6548" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- Minimalist antique Pipa silhouette resting on left shoulder -->
+    <g opacity="0.38" fill="#6B4428" stroke="#4D2E18" stroke-width="1.2">
+      <ellipse cx="148" cy="176" rx="11" ry="16" transform="rotate(-18 148 176)"/>
+      <path d="M 142 161 L 130 132" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 126 135 L 134 131" stroke-width="1.4"/>
+    </g>
+  </svg>
+</svg>

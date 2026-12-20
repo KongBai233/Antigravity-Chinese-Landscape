@@ -1,0 +1,62 @@
+{
+  "id": "xuejing-day",
+  "label": "雪景寒林",
+  "mode": "light",
+  "seeds": {
+    "background": "#E8EDF0",
+    "foreground": "#1A232A",
+    "primary": "#2C4D63",
+    "primaryForeground": "#F5F8FA",
+    "codeForeground": "#9A3828",
+    "sidebar": "#DCE3E8",
+    "card": "#DCE4E99C",
+    "homeGlow": "#2C4D6320",
+    "border": "#364B5A24",
+    "cardBorder": "#435C6E40",
+    "link": "#23526E",
+    "success": "#27634B",
+    "warning": "#8A5416",
+    "error": "#A3342A",
+    "sidebarStrong": "#D0D9E0",
+    "cardStrong": "#DFE7EC",
+    "borderStrong": "#364B5A46",
+    "cardBorderStrong": "#435C6E64"
+  },
+  "syntax": {
+    "comment": "#596872",
+    "punctuation": "#485660",
+    "property": "#24546B",
+    "deleted": "#A3342A",
+    "inserted": "#27634B",
+    "tag": "#96362A",
+    "constant": "#7E4B14",
+    "number": "#865012",
+    "string": "#266048",
+    "attrName": "#6A4C1E",
+    "builtin": "#224D70",
+    "operator": "#4F5A62",
+    "variable": "#1E2A32",
+    "attrValue": "#266048",
+    "keyword": "#7C324B",
+    "function": "#204B6E",
+    "className": "#794814",
+    "regex": "#913B26"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/xuejing-day-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/xuejing-day-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chatColumn": {
+      "src": "assets/xuejing-day-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
