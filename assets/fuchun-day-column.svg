@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="dayEdgeLine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C7E68" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#8C7E68" stop-opacity="0.16"/>
+      <stop offset="88%" stop-color="#8C7E68" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8C7E68" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="colMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FAF7EE" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FAF7EE" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .wisp-l { animation: wispFloatL 32s ease-in-out infinite; }
+      .wisp-r { animation: wispFloatR 38s ease-in-out infinite; }
+      @keyframes wispFloatL {
+        0%, 100% { transform: translateY(0px); opacity: 0.35; }
+        50% { transform: translateY(22px); opacity: 0.72; }
+      }
+      @keyframes wispFloatR {
+        0%, 100% { transform: translateY(14px); opacity: 0.30; }
+        50% { transform: translateY(-16px); opacity: 0.65; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wisp-l, .wisp-r { animation: none !important; }
+      }
+    </style>
+  </defs>
+  <!-- Traditional silk-mounted handscroll vertical hairlines framing the reading column -->
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#dayEdgeLine)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#dayEdgeLine)"/>
+  <!-- Ultra-soft floating edge mist wisps -->
+  <ellipse class="wisp-l" cx="18" cy="180" rx="22" ry="120" fill="url(#colMist)"/>
+  <ellipse class="wisp-r" cx="982" cy="240" rx="22" ry="130" fill="url(#colMist)"/>
+  <!-- Unstretched top-right minimalist vermilion seal motif (闲章) -->
+  <svg x="944" y="18" width="44" height="44" viewBox="0 0 44 44" preserveAspectRatio="xMaxYMin meet">
+    <g opacity="0.34" fill="none" stroke="#A63C32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="22" height="22" rx="3"/>
+      <path d="M16 15 V27 M26 15 V27 M16 21 H26 M21 15 V19 M21 23 V27"/>
+    </g>
+  </svg>
+</svg>

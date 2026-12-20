@@ -1,0 +1,62 @@
+{
+  "id": "fuchun-night",
+  "label": "富春山居",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141817",
+    "foreground": "#E6E0D2",
+    "primary": "#DBA85B",
+    "primaryForeground": "#151817",
+    "codeForeground": "#E3BA74",
+    "sidebar": "#0F1312",
+    "card": "#1B201E",
+    "homeGlow": "#DBA85B1C",
+    "border": "#E6E0D218",
+    "cardBorder": "#E6E0D222",
+    "link": "#7DC0AE",
+    "success": "#7BC295",
+    "warning": "#E4B15A",
+    "error": "#E27A6E",
+    "sidebarStrong": "#0B0E0D",
+    "cardStrong": "#212725",
+    "borderStrong": "#E6E0D238",
+    "cardBorderStrong": "#E6E0D245"
+  },
+  "syntax": {
+    "comment": "#828B85",
+    "punctuation": "#A5A196",
+    "property": "#7EC0AE",
+    "deleted": "#E27A6E",
+    "inserted": "#7BC295",
+    "tag": "#DE8E7E",
+    "constant": "#E2B56E",
+    "number": "#E5B064",
+    "string": "#8FC49A",
+    "attrName": "#D5AE78",
+    "builtin": "#7EB5C9",
+    "operator": "#C4B9A6",
+    "variable": "#E2DCD0",
+    "attrValue": "#8FC49A",
+    "keyword": "#D8969C",
+    "function": "#83BBD0",
+    "className": "#E6C07B",
+    "regex": "#E09872"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/fuchun-night-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/fuchun-night-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chatColumn": {
+      "src": "assets/fuchun-night-column.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

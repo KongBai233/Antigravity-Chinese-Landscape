@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="nightEdgeLine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8A85C" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#D8A85C" stop-opacity="0.12"/>
+      <stop offset="86%" stop-color="#D8A85C" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#D8A85C" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="colFirefly" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF0BA" stop-opacity="0.90"/>
+      <stop offset="45%" stop-color="#E2AE55" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#D89A3C" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .cf-1 { animation: cfDriftA 13s ease-in-out infinite; }
+      .cf-2 { animation: cfDriftB 16s ease-in-out 2.4s infinite; }
+      .cf-3 { animation: cfDriftA 15s ease-in-out 5.1s infinite; }
+      .cf-4 { animation: cfDriftB 18s ease-in-out 3.3s infinite; }
+      @keyframes cfDriftA {
+        0%, 100% { transform: translateY(16px); opacity: 0.12; }
+        45% { opacity: 0.85; }
+        55% { transform: translateY(-20px); opacity: 0.72; }
+      }
+      @keyframes cfDriftB {
+        0%, 100% { transform: translateY(-10px); opacity: 0.10; }
+        50% { transform: translateY(24px); opacity: 0.78; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cf-1, .cf-2, .cf-3, .cf-4 { animation: none !important; opacity: 0.45; }
+      }
+    </style>
+  </defs>
+  <!-- Muted warm-gold vertical scroll border hairlines -->
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#nightEdgeLine)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#nightEdgeLine)"/>
+  <!-- Subtle undistorted fireflies strictly inside far-left & far-right margins -->
+  <svg x="0" y="0" width="36" height="1000" viewBox="0 0 36 1000" preserveAspectRatio="xMinYMid slice">
+    <circle class="cf-1" cx="14" cy="240" r="3.4" fill="url(#colFirefly)"/>
+    <circle class="cf-2" cx="20" cy="540" r="3.0" fill="url(#colFirefly)"/>
+    <circle class="cf-3" cx="12" cy="790" r="3.6" fill="url(#colFirefly)"/>
+  </svg>
+  <svg x="964" y="0" width="36" height="1000" viewBox="0 0 36 1000" preserveAspectRatio="xMaxYMid slice">
+    <circle class="cf-4" cx="22" cy="190" r="3.2" fill="url(#colFirefly)"/>
+    <circle class="cf-1" cx="18" cy="460" r="3.6" fill="url(#colFirefly)"/>
+    <circle class="cf-2" cx="24" cy="760" r="3.0" fill="url(#colFirefly)"/>
+  </svg>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "id": "fuchun-day",
+  "label": "富春山居",
+  "mode": "light",
+  "seeds": {
+    "background": "#F2EFE2",
+    "foreground": "#232724",
+    "primary": "#2B5B52",
+    "primaryForeground": "#FAF7EF",
+    "codeForeground": "#8A372B",
+    "sidebar": "#E8E3D3",
+    "card": "#FAF8F1",
+    "homeGlow": "#2B5B5218",
+    "border": "#2C322D1F",
+    "cardBorder": "#2C322D26",
+    "link": "#245B53",
+    "success": "#2D6644",
+    "warning": "#8F5A14",
+    "error": "#A3322A",
+    "sidebarStrong": "#DFD9C6",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#2C322D40",
+    "cardBorderStrong": "#2C322D4D"
+  },
+  "syntax": {
+    "comment": "#66685D",
+    "punctuation": "#545850",
+    "property": "#265B54",
+    "deleted": "#A3322A",
+    "inserted": "#2B6644",
+    "tag": "#8F342A",
+    "constant": "#7E4A18",
+    "number": "#874D15",
+    "string": "#2F6342",
+    "attrName": "#6E4E1F",
+    "builtin": "#27576A",
+    "operator": "#5A5245",
+    "variable": "#2D322E",
+    "attrValue": "#2F6342",
+    "keyword": "#7D3342",
+    "function": "#23526B",
+    "className": "#7D4B16",
+    "regex": "#8C3B28"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/fuchun-day-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/fuchun-day-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chatColumn": {
+      "src": "assets/fuchun-day-column.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}

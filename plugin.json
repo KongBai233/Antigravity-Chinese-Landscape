@@ -1,0 +1,14 @@
+{
+  "name": "fuchun-shanju",
+  "displayName": "富春山居",
+  "description": "以元代黄公望《富春山居图》为灵感的昼夜双模式水墨山水主题插件与可交互赏画侧边栏：昼为宣纸淡墨「富春晴岚」，夜为墨夜渔火「富春夜泊」，支持动态壁纸与侧边栏长卷漫游、烟雨、点亮渔火与钤印。",
+  "version": "1.1.0",
+  "author": "KongBai233",
+  "repository": "https://github.com/KongBai233/Fuchun-Shanju",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "在侧边栏打开《富春山居图》互动赏画长卷",
+    "以夜泊烟雨意境展开《富春山居图》，聚焦江枫渔火",
+    "带我赏析《富春山居图》的四境笔意"
+  ]
+}
