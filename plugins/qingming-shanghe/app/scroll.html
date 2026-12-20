@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>清明上河 · 互动赏画</title>
+<style>
+  :root {
+    --bg: #151a1c;
+    --surface: rgba(21, 27, 30, 0.82);
+    --surface-strong: rgba(24, 30, 34, 0.94);
+    --border: rgba(230, 179, 90, 0.22);
+    --text: #e8e2d4;
+    --text-muted: #9ea8ab;
+    --accent: #e6b35a;
+    --accent-soft: rgba(230, 179, 90, 0.20);
+    --bar-from: #8c5222;
+    --bar-mid: #e6b35a;
+    --bar-hi: #fff2be;
+    --seal: #b83d30;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", Georgia, serif;
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+  }
+  [data-ui-theme="light"] {
+    --bg: #f2ede0;
+    --surface: rgba(238, 232, 214, 0.86);
+    --surface-strong: rgba(242, 237, 222, 0.95);
+    --border: rgba(125, 106, 78, 0.28);
+    --text: #242622;
+    --text-muted: #5b5f57;
+    --accent: #2f635b;
+    --accent-soft: rgba(47, 99, 91, 0.14);
+    --bar-from: #244f48;
+    --bar-mid: #417d72;
+    --bar-hi: #a9d5c8;
+    --seal: #a3332a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; min-height: 540px; overflow: hidden;
+    background: var(--bg); color: var(--text); font-family: var(--sans);
+    user-select: none; -webkit-user-select: none;
+    transition: background 0.45s ease, color 0.35s ease;
+  }
+  .app { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+
+  .topbar {
+    position: absolute; top: 10px; left: 10px; right: 10px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 7px 10px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .seal-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 4px;
+    border: 1.5px solid var(--seal); color: var(--seal);
+    font-family: var(--serif); font-size: 11px; font-weight: 700; flex-shrink: 0; line-height: 1;
+  }
+  .brand-title { font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: 0.12em; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: transparent; color: var(--text);
+    font-family: var(--sans); font-size: 11.5px; padding: 4px 7.5px; border-radius: 7px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.12s; white-space: nowrap;
+  }
+  .btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .btn:active { transform: scale(0.97); }
+  .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .btn.seal-active { background: rgba(184, 61, 48, 0.18); border-color: var(--seal); color: var(--seal); font-weight: 600; }
+
+  .audio-bars { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+  .audio-bars i { display: block; width: 2px; height: 4px; border-radius: 1px; background: currentColor; }
+  .btn.active .audio-bars i:nth-child(1) { animation: eqPulse 0.9s ease-in-out infinite; }
+  .btn.active .audio-bars i:nth-child(2) { animation: eqPulse 0.7s ease-in-out 0.2s infinite; }
+  .btn.active .audio-bars i:nth-child(3) { animation: eqPulse 1.1s ease-in-out 0.4s infinite; }
+  @keyframes eqPulse { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+
+  .viewport { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; cursor: grab; touch-action: none; }
+  .viewport.dragging { cursor: grabbing; }
+  .viewport.stamping { cursor: crosshair; }
+  .stage { position: absolute; top: 0; left: 0; width: 1344px; height: 756px; transform-origin: 0 0; will-change: transform; }
+  .scroll-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+  #nightImg { opacity: 0; transition: opacity 0.08s linear; }
+  #fxCanvas { position: absolute; inset: 0; width: 1344px; height: 756px; pointer-events: none; }
+
+  .overlay-layer { position: absolute; inset: 0; pointer-events: none; }
+  .hotspot {
+    position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+    display: flex; align-items: center; gap: 5px; padding: 3px 8px 3px 5px; border-radius: 999px;
+    background: var(--surface-strong); border: 1px solid var(--border); color: var(--text);
+    font-family: var(--serif); font-size: 12px; letter-spacing: 0.08em;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22); transition: transform 0.22s ease, border-color 0.22s ease, opacity 0.25s ease;
+  }
+  .hotspot:hover, .hotspot.selected { transform: translate(-50%, -50%) scale(1.07); border-color: var(--accent); }
+  .hotspot-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 3px rgba(184, 61, 48, 0.24); flex-shrink: 0; }
+  .hotspot.selected .hotspot-dot { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .overlay-layer.hidden-pins .hotspot { opacity: 0; pointer-events: none; }
+
+  .placed-seal {
+    position: absolute; transform: translate(-50%, -50%) rotate(var(--rot, -2deg));
+    min-width: 34px; min-height: 34px; border: 2px solid rgba(176, 48, 38, 0.88); border-radius: 4px;
+    background: rgba(176, 48, 38, 0.08); color: rgba(176, 48, 38, 0.92);
+    font-family: var(--serif); font-size: 12px; font-weight: 700; line-height: 1.12;
+    display: flex; align-items: center; justify-content: center; padding: 3px 4px;
+    pointer-events: auto; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(176, 48, 38, 0.28);
+    writing-mode: vertical-rl; text-align: center;
+    animation: stampDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .placed-seal.quad { width: 38px; height: 38px; display: grid; grid-template-columns: 1fr 1fr; writing-mode: vertical-rl; font-size: 11px; padding: 2px; }
+  @keyframes stampDrop {
+    0% { transform: translate(-50%, -50%) scale(1.45) rotate(var(--rot, -2deg)); opacity: 0.2; }
+    100% { transform: translate(-50%, -50%) scale(1) rotate(var(--rot, -2deg)); opacity: 1; }
+  }
+
+  .info-card {
+    position: absolute; left: 12px; bottom: 148px; z-index: 20;
+    width: min(320px, calc(100% - 24px)); padding: 12px 14px; border-radius: 12px;
+    background: var(--surface-strong); border: 1px solid var(--border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+    transform: translateY(10px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .info-card.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .info-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .info-title { font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; color: var(--accent); }
+  .info-close { border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 5px; border-radius: 5px; }
+  .info-close:hover { background: var(--accent-soft); color: var(--text); }
+  .info-poem { font-family: var(--serif); font-size: 13px; color: var(--text); margin-bottom: 6px; padding-left: 8px; border-left: 2px solid var(--seal); line-height: 1.5; }
+  .info-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+  .info-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .nav-group { display: flex; gap: 5px; }
+
+  .stamp-bar {
+    position: absolute; top: 54px; right: 10px; left: 10px; max-width: 420px; margin-left: auto; z-index: 20;
+    display: none; align-items: center; gap: 5px; padding: 7px 10px; border-radius: 10px;
+    background: var(--surface-strong); border: 1px solid var(--border); backdrop-filter: blur(12px); font-size: 11.5px;
+  }
+  .stamp-bar.open { display: flex; flex-wrap: wrap; }
+  .stamp-chip { border: 1px solid rgba(184, 61, 48, 0.45); background: transparent; color: var(--seal); font-family: var(--serif); font-size: 11.5px; padding: 2px 7px; border-radius: 5px; cursor: pointer; }
+  .stamp-chip.active { background: var(--seal); color: #fff; }
+  .seal-input {
+    width: 82px; padding: 2.5px 6px; border-radius: 5px; border: 1px solid var(--border);
+    background: rgba(128, 128, 128, 0.10); color: var(--text); font-family: var(--serif); font-size: 11.5px;
+    outline: none; user-select: text; -webkit-user-select: text;
+  }
+  .seal-input:focus { border-color: var(--seal); }
+
+  .dock {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 20;
+    padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .dock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .slider-wrap { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 130px; }
+  .slider-label { font-family: var(--serif); font-size: 12px; color: var(--text-muted); cursor: pointer; padding: 1px 4px; border-radius: 4px; }
+  .slider-label.active { color: var(--accent); font-weight: 600; }
+  input[type="range"] { flex: 1; accent-color: var(--accent); height: 4px; cursor: pointer; }
+  .pill-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+  .ink-meter-row { display: flex; align-items: center; gap: 8px; }
+  .ink-meter-label { font-family: var(--serif); font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+  .ink-meter-track {
+    position: relative; flex: 1; height: 22px; border-radius: 999px;
+    background: rgba(128, 128, 128, 0.14); border: 1px solid var(--border);
+    overflow: hidden; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
+  }
+  .ink-meter-fill {
+    position: absolute; top: 1px; bottom: 1px; left: 1px; width: calc(75% - 2px); border-radius: 999px;
+    background: linear-gradient(90deg, var(--bar-from) 0%, var(--bar-mid) 45%, var(--bar-hi) 55%, var(--bar-mid) 70%, var(--bar-from) 100%);
+    background-size: 220% 100%; opacity: 0.45;
+    transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1); animation: inkFlow 4.2s linear infinite; pointer-events: none;
+  }
+  @keyframes inkFlow { 0% { background-position: 200% 0%; } 100% { background-position: -20% 0%; } }
+  .ink-step {
+    position: relative; z-index: 2; appearance: none; border: none; background: transparent;
+    color: var(--text-muted); font-family: var(--serif); font-size: 11px; height: 100%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 3px; transition: color 0.2s, font-weight 0.2s;
+  }
+  .ink-step:hover { color: var(--text); }
+  .ink-step.active { color: var(--text); font-weight: 700; }
+  .ink-step .tier-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.45; }
+  .ink-step.reached .tier-dot { background: var(--accent); opacity: 0.95; box-shadow: 0 0 6px var(--accent); }
+
+  .minimap-wrap { display: flex; align-items: center; gap: 8px; }
+  .minimap { position: relative; flex: 1; height: 20px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; background: var(--bg); }
+  .minimap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.72; pointer-events: none; }
+  .minimap-view { position: absolute; top: 1px; bottom: 1px; border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 4px; pointer-events: none; }
+  .hint { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) { .ink-meter-fill, .btn.active .audio-bars i { animation: none !important; } }
+  @media (max-width: 440px) { .brand-sub, .hint, .ink-meter-label { display: none; } .btn { padding: 4px 5.5px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="app" id="appRoot" data-ui-theme="dark">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal-mark">宋</span>
+      <span class="brand-title">清明上河</span>
+      <span class="brand-sub" id="moodLabel">汴河灯影 · 市声</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnAudio" title="纯本地合成汴水烟雨/微风与古琴泛音">
+        <span class="audio-bars"><i></i><i></i><i></i></span>
+        <span>雅乐</span>
+      </button>
+      <button class="btn" id="btnAuto" title="从右至左缓缓展卷漫游">展卷</button>
+      <button class="btn active" id="btnPins" title="显示或隐藏汴京四境赏析标注">题跋</button>
+      <button class="btn" id="btnStamp" title="在画卷留白处加盖朱文闲章">钤印</button>
+      <button class="btn" id="btnReset" title="重置缩放与视角">全景</button>
+    </div>
+  </header>
+
+  <div class="stamp-bar" id="stampBar">
+    <span style="color:var(--text-muted)">点画钤印：</span>
+    <button class="stamp-chip active" data-seal="汴京">汴京</button>
+    <button class="stamp-chip" data-seal="虹桥">虹桥</button>
+    <button class="stamp-chip" data-seal="清欢">清欢</button>
+    <button class="stamp-chip" data-seal="烟雨">烟雨</button>
+    <input class="seal-input" id="customSealInput" type="text" maxlength="4" placeholder="自定2-4字" />
+    <button class="btn" id="btnApplyCustomSeal" style="padding:2px 6px;font-size:11px;">刻章</button>
+    <button class="btn" id="btnClearSeals" style="padding:2px 6px;font-size:11px;">清空</button>
+  </div>
+
+  <main class="viewport" id="viewport">
+    <div class="stage" id="stage">
+      <img class="scroll-img" id="dayImg" src="__DAY_SCROLL_URI__" alt="清明上河图·昼" draggable="false" />
+      <img class="scroll-img" id="nightImg" src="__NIGHT_SCROLL_URI__" alt="清明上河图·夜" draggable="false" />
+      <canvas id="fxCanvas" width="1344" height="756"></canvas>
+      <div class="overlay-layer" id="overlayLayer"></div>
+    </div>
+  </main>
+
+  <section class="info-card" id="infoCard">
+    <div class="info-head">
+      <div class="info-title" id="infoTitle">虹桥飞渡</div>
+      <button class="info-close" id="btnInfoClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="info-poem" id="infoPoem"></div>
+    <div class="info-desc" id="infoDesc"></div>
+    <div class="info-foot">
+      <div class="nav-group">
+        <button class="btn" id="btnPrevSpot">← 上一境</button>
+        <button class="btn" id="btnNextSpot">下一境 →</button>
+      </div>
+      <button class="btn active" id="btnAskAI" style="display:none;">请 AI 题诗品评</button>
+    </div>
+  </section>
+
+  <footer class="dock">
+    <div class="ink-meter-row">
+      <span class="ink-meter-label">烟火档位</span>
+      <div class="ink-meter-track" id="inkMeterTrack" title="调节烟雨细丝、汴水灯影与星火微光浓度">
+        <div class="ink-meter-fill" id="inkMeterFill"></div>
+        <button class="ink-step reached" data-level="1"><span class="tier-dot"></span>微雨</button>
+        <button class="ink-step reached" data-level="2"><span class="tier-dot"></span>烟岚</button>
+        <button class="ink-step reached active" data-level="3"><span class="tier-dot"></span>市声</button>
+        <button class="ink-step" data-level="4"><span class="tier-dot"></span>上元</button>
+      </div>
+    </div>
+    <div class="dock-row">
+      <div class="slider-wrap">
+        <span class="slider-label" id="lblDay">昼</span>
+        <input type="range" id="nightSlider" min="0" max="100" value="100" aria-label="昼夜天色过渡" />
+        <span class="slider-label active" id="lblNight">夜</span>
+      </div>
+      <div class="pill-group">
+        <button class="btn" data-weather="mist" id="wMist">烟岚</button>
+        <button class="btn active" data-weather="rain" id="wRain">烟雨</button>
+        <button class="btn" data-weather="clear" id="wClear">晴空</button>
+        <button class="btn active" id="btnLanterns" title="开关虹桥暖灯与上元星火">灯影</button>
+      </div>
+    </div>
+    <div class="minimap-wrap">
+      <div class="minimap" id="minimap" title="点击或拖动跳转画卷位置">
+        <img id="miniDay" alt="" />
+        <img id="miniNight" alt="" />
+        <div class="minimap-view" id="miniView"></div>
+      </div>
+      <span class="hint">拖拽漫游 · 滚轮缩放 · 点击生灯</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const STAGE_W = 1344;
+  const STAGE_H = 756;
+
+  const SPOTS = [
+    {
+      id: "willow",
+      titleDay: "城郊柳岸",
+      titleNight: "柳岸夜色",
+      dx: 0.87, dy: 0.56,
+      nx: 0.87, ny: 0.58,
+      zoom: 2.0,
+      poemDay: "微风新柳拂春堤，薄雾轻笼汴水西。",
+      poemNight: "月下垂杨玉兰白，提灯归客过寒溪。",
+      desc: "卷首起笔于汴京城郊：嫩柳含烟、茅舍错落，踏青归来的乡人与挑担行客沿着汴河堤岸缓缓走来，徐徐拉开北宋春日的序幕。"
+    },
+    {
+      id: "bridge",
+      titleDay: "虹桥飞渡",
+      titleNight: "虹桥灯影",
+      dx: 0.61, dy: 0.52,
+      nx: 0.61, ny: 0.49,
+      zoom: 2.15,
+      poemDay: "一桥跨汴水，烟雨入画来；纸鸢轻扬处，帆影过桥开。",
+      poemNight: "火树连桥横汴水，星河倒映画船灯。",
+      desc: "全卷高潮所在：无柱拱木虹桥如长虹卧波，桥面车马游人与油纸伞摩肩接踵，桥下大漕船急降桅杆穿拱而过，张力与韵律浑然天成。"
+    },
+    {
+      id: "market",
+      titleDay: "汴京酒楼",
+      titleNight: "汴京灯市",
+      dx: 0.34, dy: 0.53,
+      nx: 0.35, ny: 0.54,
+      zoom: 2.05,
+      poemDay: "彩楼欢门挑酒旆，十里长街尽市声。",
+      poemNight: "夜市千灯照碧云，朱楼笙管暖春分。",
+      desc: "过虹桥即入繁华河岸街市：两层木构酒楼飞檐挑旗，茶肆、货摊与码头泊船鳞次栉比，张择端以精微界画定格了东京梦华的生动人间。"
+    },
+    {
+      id: "gate",
+      titleDay: "城楼烟波",
+      titleNight: "城楼星火",
+      dx: 0.16, dy: 0.33,
+      nx: 0.17, ny: 0.31,
+      zoom: 2.0,
+      poemDay: "高城春雾锁雕檐，远望烟波接碧天。",
+      poemNight: "巍楼烽火照星辰，孔明灯暖上元春。",
+      desc: "高耸的北宋城门楼雄踞卷左，城墙蜿蜒隐没于淡淡烟岚之中；入夜后城门烽火与缓缓升空的祈福天灯相映，意境悠远深长。"
+    }
+  ];
+
+  // Exact night lantern points on 1344x756 qingming-scroll-night.jpg
+  const LANTERNS = [
+    { x: 690, y: 344, r: 44, phase: 0.2, reflY: null },
+    { x: 808, y: 326, r: 52, phase: 1.1, reflY: null },
+    { x: 928, y: 344, r: 46, phase: 2.0, reflY: null },
+    { x: 1038, y: 382, r: 38, phase: 2.8, reflY: null },
+    { x: 748, y: 576, r: 48, phase: 0.7, reflY: 632 },
+    { x: 540, y: 412, r: 44, phase: 1.7, reflY: null },
+    { x: 204, y: 316, r: 36, phase: 3.1, reflY: null },
+    { x: 300, y: 316, r: 36, phase: 3.9, reflY: null }
+  ];
+
+  const INK_TIERS = {
+    1: { name: "微雨", mistMult: 0.55, rainCount: 60,  fireflyMax: 14, glowMult: 0.76, fillPct: 25 },
+    2: { name: "烟岚", mistMult: 0.85, rainCount: 110, fireflyMax: 26, glowMult: 0.96, fillPct: 50 },
+    3: { name: "市声", mistMult: 1.15, rainCount: 170, fireflyMax: 40, glowMult: 1.18, fillPct: 75 },
+    4: { name: "上元", mistMult: 1.45, rainCount: 240, fireflyMax: 60, glowMult: 1.42, fillPct: 100 }
+  };
+
+  const state = {
+    nightMix: 1.0,
+    weather: "rain",
+    inkLevel: 3,
+    lanterns: true,
+    showPins: true,
+    autoPan: false,
+    stampMode: false,
+    activeSeal: "汴京",
+    seals: [],
+    selectedSpot: null,
+    audioOn: false,
+    scale: 1, minScale: 1, maxScale: 2.9,
+    tx: 0, ty: 0, targetTx: null, targetTy: null, targetScale: null,
+    hostCapabilities: {}, connected: false, dirtySaveTimer: null
+  };
+
+  const appRoot = document.getElementById("appRoot");
+  const viewport = document.getElementById("viewport");
+  const stage = document.getElementById("stage");
+  const dayImg = document.getElementById("dayImg");
+  const nightImg = document.getElementById("nightImg");
+  const miniDay = document.getElementById("miniDay");
+  const miniNight = document.getElementById("miniNight");
+  miniDay.src = dayImg.src;
+  miniNight.src = nightImg.src;
+
+  const miniView = document.getElementById("miniView");
+  const minimap = document.getElementById("minimap");
+  const overlayLayer = document.getElementById("overlayLayer");
+  const fxCanvas = document.getElementById("fxCanvas");
+  const ctx = fxCanvas.getContext("2d");
+
+  const moodLabel = document.getElementById("moodLabel");
+  const nightSlider = document.getElementById("nightSlider");
+  const lblDay = document.getElementById("lblDay");
+  const lblNight = document.getElementById("lblNight");
+  const btnAudio = document.getElementById("btnAudio");
+  const btnAuto = document.getElementById("btnAuto");
+  const btnPins = document.getElementById("btnPins");
+  const btnStamp = document.getElementById("btnStamp");
+  const btnReset = document.getElementById("btnReset");
+  const btnLanterns = document.getElementById("btnLanterns");
+  const stampBar = document.getElementById("stampBar");
+  const customSealInput = document.getElementById("customSealInput");
+  const btnApplyCustomSeal = document.getElementById("btnApplyCustomSeal");
+  const btnClearSeals = document.getElementById("btnClearSeals");
+  const inkMeterFill = document.getElementById("inkMeterFill");
+  const infoCard = document.getElementById("infoCard");
+  const infoTitle = document.getElementById("infoTitle");
+  const infoPoem = document.getElementById("infoPoem");
+  const infoDesc = document.getElementById("infoDesc");
+  const btnInfoClose = document.getElementById("btnInfoClose");
+  const btnPrevSpot = document.getElementById("btnPrevSpot");
+  const btnNextSpot = document.getElementById("btnNextSpot");
+  const btnAskAI = document.getElementById("btnAskAI");
+
+  // --- Procedural WebAudio Engine ---
+  const PENTATONIC = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+  const sound = { ctx: null, master: null, noiseFilter: null, noiseGain: null, pluckTimer: null };
+
+  function ensureAudio() {
+    if (sound.ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    const ac = new AC();
+    const master = ac.createGain();
+    master.gain.value = 0.0001;
+    master.connect(ac.destination);
+
+    const len = ac.sampleRate * 3;
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const ch = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + w * 0.029;
+      b1 = 0.985 * b1 + w * 0.032;
+      b2 = 0.950 * b2 + w * 0.048;
+      ch[i] = (b0 + b1 + b2 + w * 0.04) * 0.45;
+    }
+    const noise = ac.createBufferSource();
+    noise.buffer = buf;
+    noise.loop = true;
+
+    const filter = ac.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 980;
+    filter.Q.value = 0.6;
+
+    const nGain = ac.createGain();
+    nGain.gain.value = 0.14;
+
+    noise.connect(filter); filter.connect(nGain); nGain.connect(master);
+    noise.start();
+
+    sound.ctx = ac; sound.master = master; sound.noiseFilter = filter; sound.noiseGain = nGain;
+    return true;
+  }
+
+  function updateAmbientAudioTone() {
+    if (!sound.ctx || !state.audioOn) return;
+    const now = sound.ctx.currentTime;
+    const tier = INK_TIERS[state.inkLevel] || INK_TIERS[3];
+    if (state.weather === "rain") {
+      sound.noiseFilter.type = "bandpass";
+      sound.noiseFilter.frequency.setTargetAtTime(1180, now, 0.4);
+      sound.noiseFilter.Q.setTargetAtTime(0.55, now, 0.4);
+      sound.noiseGain.gain.setTargetAtTime(0.18 * tier.mistMult, now, 0.4);
+    } else if (state.weather === "mist") {
+      sound.noiseFilter.type = "lowpass";
+      sound.noiseFilter.frequency.setTargetAtTime(430, now, 0.5);
+      sound.noiseGain.gain.setTargetAtTime(0.10 * tier.mistMult, now, 0.5);
+    } else {
+      sound.noiseFilter.type = "lowpass";
+      sound.noiseFilter.frequency.setTargetAtTime(290, now, 0.5);
+      sound.noiseGain.gain.setTargetAtTime(0.05, now, 0.5);
+    }
+  }
+
+  function pluckGuqin(freqOverride = null, volume = 0.09) {
+    if (!sound.ctx || !state.audioOn) return;
+    const ac = sound.ctx;
+    const now = ac.currentTime;
+    const freq = freqOverride || PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)];
+    const osc1 = ac.createOscillator(), osc2 = ac.createOscillator(), env = ac.createGain(), lp = ac.createBiquadFilter();
+    osc1.type = "triangle"; osc2.type = "sine";
+    osc1.frequency.setValueAtTime(freq, now);
+    osc1.frequency.exponentialRampToValueAtTime(freq * 1.004, now + 0.14);
+    osc1.frequency.exponentialRampToValueAtTime(freq, now + 0.45);
+    osc2.frequency.setValueAtTime(freq * 2.0, now);
+
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(freq * 4.2, now);
+    lp.frequency.exponentialRampToValueAtTime(freq * 1.3, now + 2.4);
+
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(volume, now + 0.025);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+    const g2 = ac.createGain(); g2.gain.value = 0.28;
+    osc1.connect(lp); osc2.connect(g2); g2.connect(lp); lp.connect(env); env.connect(sound.master);
+    osc1.start(now); osc2.start(now); osc1.stop(now + 3.3); osc2.stop(now + 3.3);
+  }
+
+  function scheduleNextPluck() {
+    clearTimeout(sound.pluckTimer);
+    if (!state.audioOn) return;
+    sound.pluckTimer = setTimeout(() => {
+      if (state.audioOn) { pluckGuqin(null, 0.075); scheduleNextPluck(); }
+    }, 3200 + Math.random() * 4400);
+  }
+
+  function toggleAudio() {
+    if (!ensureAudio()) return;
+    state.audioOn = !state.audioOn;
+    btnAudio.classList.toggle("active", state.audioOn);
+    const now = sound.ctx.currentTime;
+    if (state.audioOn) {
+      if (sound.ctx.state === "suspended") sound.ctx.resume();
+      sound.master.gain.cancelScheduledValues(now);
+      sound.master.gain.setTargetAtTime(0.55, now, 0.35);
+      updateAmbientAudioTone();
+      pluckGuqin(440.0, 0.09);
+      scheduleNextPluck();
+    } else {
+      clearTimeout(sound.pluckTimer);
+      sound.master.gain.cancelScheduledValues(now);
+      sound.master.gain.setTargetAtTime(0.0001, now, 0.25);
+    }
+  }
+
+  // --- SEP-1865 MCP Apps Bridge ---
+  let rpcId = 1;
+  const pendingRpc = new Map();
+  function postRpc(msg) { if (window.parent && window.parent !== window) window.parent.postMessage(msg, "*"); }
+  function sendRequest(method, params) {
+    const id = rpcId++;
+    return new Promise((resolve, reject) => {
+      pendingRpc.set(id, { resolve, reject });
+      postRpc({ jsonrpc: "2.0", id, method, params });
+      setTimeout(() => { if (pendingRpc.has(id)) { pendingRpc.delete(id); reject(new Error("RPC timeout")); } }, 8000);
+    });
+  }
+
+  function applyHostContext(hctx) {
+    if (!hctx) return;
+    if (hctx.styles && hctx.styles.variables) {
+      for (const [k, v] of Object.entries(hctx.styles.variables)) {
+        if (typeof v === "string") document.documentElement.style.setProperty(k, v);
+      }
+    }
+    if (hctx.theme === "light" || hctx.theme === "dark") {
+      if (!state._userTouchedTheme) setNightMix(hctx.theme === "dark" ? 1 : 0, false);
+    }
+  }
+
+  function applyServerState(sc) {
+    if (!sc || typeof sc !== "object") return;
+    if (typeof sc.nightMix === "number") { state._userTouchedTheme = true; setNightMix(Math.max(0, Math.min(1, sc.nightMix)), false); }
+    else if (sc.mode === "day") { state._userTouchedTheme = true; setNightMix(0, false); }
+    else if (sc.mode === "night") { state._userTouchedTheme = true; setNightMix(1, false); }
+    if (["clear", "mist", "rain"].includes(sc.weather)) setWeather(sc.weather, false);
+    if ([1, 2, 3, 4].includes(Number(sc.inkLevel))) setInkLevel(Number(sc.inkLevel), false);
+    if (typeof sc.lanterns === "boolean") { state.lanterns = sc.lanterns; btnLanterns.classList.toggle("active", state.lanterns); }
+    if (Array.isArray(sc.seals)) { state.seals = sc.seals.slice(0, 12); renderOverlays(); }
+    if (sc.scene) { const idx = SPOTS.findIndex(s => s.id === sc.scene); if (idx >= 0) focusSpot(idx); }
+  }
+
+  function scheduleSave() {
+    if (!state.connected || !state.hostCapabilities.serverTools) return;
+    clearTimeout(state.dirtySaveTimer);
+    state.dirtySaveTimer = setTimeout(() => {
+      sendRequest("tools/call", {
+        name: "save_qingming_state",
+        arguments: {
+          nightMix: Number(state.nightMix.toFixed(2)),
+          weather: state.weather,
+          inkLevel: state.inkLevel,
+          lanterns: state.lanterns,
+          seals: state.seals
+        }
+      }).catch(() => {});
+    }, 450);
+  }
+
+  window.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") return;
+    if (msg.id !== undefined && !msg.method) {
+      const p = pendingRpc.get(msg.id);
+      if (p) { pendingRpc.delete(msg.id); if (msg.error) p.reject(msg.error); else p.resolve(msg.result); }
+      return;
+    }
+    if (msg.id !== undefined && msg.method) {
+      if (msg.method === "ping") postRpc({ jsonrpc: "2.0", id: msg.id, result: {} });
+      else postRpc({ jsonrpc: "2.0", id: msg.id, error: { code: -32601, message: "Method not found" } });
+      return;
+    }
+    if (msg.method === "ui/notifications/host-context-changed") applyHostContext(msg.params);
+    else if (msg.method === "ui/notifications/tool-result") {
+      const sc = msg.params && (msg.params.structuredContent || msg.params.result?.structuredContent);
+      applyServerState(sc);
+    } else if (msg.method === "ui/notifications/tool-input") {
+      const args = msg.params && msg.params.arguments;
+      if (args) applyServerState(args);
+    }
+  });
+
+  async function initMcpBridge() {
+    if (!window.parent || window.parent === window) return;
+    try {
+      const res = await sendRequest("ui/initialize", {
+        protocolVersion: "2026-01-26",
+        appInfo: { name: "清明赏画", version: "1.0.0" },
+        appCapabilities: {}
+      });
+      state.connected = true;
+      state.hostCapabilities = (res && res.hostCapabilities) || {};
+      if (state.hostCapabilities.message) btnAskAI.style.display = "inline-flex";
+      applyHostContext(res && res.hostContext);
+      postRpc({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} });
+    } catch (_) {}
+  }
+
+  // --- Camera ---
+  function computeMinScale() {
+    const vw = viewport.clientWidth || 480, vh = viewport.clientHeight || 600;
+    return Math.max(vw / STAGE_W, vh / STAGE_H);
+  }
+  function clampCamera(tx, ty, scale) {
+    const vw = viewport.clientWidth || 480, vh = viewport.clientHeight || 600;
+    const sw = STAGE_W * scale, sh = STAGE_H * scale;
+    return { tx: Math.max(Math.min(0, vw - sw), Math.min(0, tx)), ty: Math.max(Math.min(0, vh - sh), Math.min(0, ty)) };
+  }
+  function resetCamera(startRight = true) {
+    state.minScale = computeMinScale();
+    const vw = viewport.clientWidth || 480, vh = viewport.clientHeight || 600;
+    state.scale = Math.max(state.minScale, (vh / STAGE_H) * 1.04);
+    const sw = STAGE_W * state.scale, sh = STAGE_H * state.scale;
+    const c = clampCamera(startRight ? Math.min(0, vw - sw) : (vw - sw) / 2, (vh - sh) / 2, state.scale);
+    state.tx = c.tx; state.ty = c.ty; state.targetTx = null; state.targetTy = null; state.targetScale = null;
+    applyStageTransform();
+  }
+  function applyStageTransform() {
+    stage.style.transform = `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, 0) scale(${state.scale.toFixed(4)})`;
+    const vw = viewport.clientWidth || 480, sw = STAGE_W * state.scale;
+    const leftPct = Math.max(0, Math.min(100, (-state.tx / sw) * 100));
+    const widthPct = Math.max(8, Math.min(100, (vw / sw) * 100));
+    miniView.style.left = leftPct.toFixed(2) + "%";
+    miniView.style.width = Math.min(100 - leftPct, widthPct).toFixed(2) + "%";
+  }
+
+  function focusSpot(idx) {
+    const spot = SPOTS[idx]; if (!spot) return;
+    state.selectedSpot = idx; state.autoPan = false; btnAuto.classList.remove("active");
+    const m = state.nightMix;
+    const sx = (spot.dx * (1 - m) + spot.nx * m) * STAGE_W;
+    const sy = (spot.dy * (1 - m) + spot.ny * m) * STAGE_H;
+    const vw = viewport.clientWidth || 480, vh = viewport.clientHeight || 600;
+    const targetScale = Math.min(state.maxScale, Math.max(state.minScale * 1.25, (vh / STAGE_H) * spot.zoom * 0.78));
+    const c = clampCamera(vw * 0.5 - sx * targetScale, vh * 0.42 - sy * targetScale, targetScale);
+    state.targetScale = targetScale; state.targetTx = c.tx; state.targetTy = c.ty;
+    updateInfoCard(); renderOverlays();
+    pluckGuqin(PENTATONIC[idx % PENTATONIC.length], 0.085);
+  }
+
+  function updateInfoCard() {
+    if (state.selectedSpot === null) { infoCard.classList.remove("open"); return; }
+    const s = SPOTS[state.selectedSpot], isNight = state.nightMix >= 0.5;
+    infoTitle.textContent = isNight ? s.titleNight : s.titleDay;
+    infoPoem.textContent = isNight ? s.poemNight : s.poemDay;
+    infoDesc.textContent = s.desc;
+    infoCard.classList.add("open");
+  }
+
+  function setNightMix(val, save = true) {
+    state.nightMix = val;
+    nightSlider.value = Math.round(val * 100);
+    nightImg.style.opacity = val.toFixed(3);
+    miniNight.style.opacity = val.toFixed(3);
+    const isDark = val >= 0.48;
+    appRoot.setAttribute("data-ui-theme", isDark ? "dark" : "light");
+    lblDay.classList.toggle("active", !isDark);
+    lblNight.classList.toggle("active", isDark);
+    const tierName = (INK_TIERS[state.inkLevel] || INK_TIERS[3]).name;
+    if (val < 0.25) moodLabel.textContent = `虹桥烟雨 · ${tierName}`;
+    else if (val > 0.75) moodLabel.textContent = `汴河灯影 · ${tierName}`;
+    else moodLabel.textContent = `汴京暮色 · ${tierName}`;
+    updateInfoCard(); updateHotspotPositions();
+    if (save) scheduleSave();
+  }
+
+  function setWeather(w, save = true) {
+    state.weather = w;
+    document.querySelectorAll("[data-weather]").forEach(el => el.classList.toggle("active", el.dataset.weather === w));
+    updateAmbientAudioTone();
+    if (save) scheduleSave();
+  }
+
+  function setInkLevel(lv, save = true) {
+    const level = Math.max(1, Math.min(4, Number(lv) || 3));
+    state.inkLevel = level;
+    const tier = INK_TIERS[level];
+    inkMeterFill.style.width = `calc(${tier.fillPct}% - 2px)`;
+    document.querySelectorAll(".ink-step").forEach(btn => {
+      const n = Number(btn.dataset.level);
+      btn.classList.toggle("active", n === level);
+      btn.classList.toggle("reached", n <= level);
+    });
+    setNightMix(state.nightMix, false);
+    updateAmbientAudioTone();
+    pluckGuqin(PENTATONIC[level + 1], 0.08);
+    if (save) scheduleSave();
+  }
+
+  function setActiveSeal(text) {
+    const clean = (text || "").trim().slice(0, 4);
+    if (!clean) return;
+    state.activeSeal = clean;
+    document.querySelectorAll(".stamp-chip").forEach(c => c.classList.toggle("active", c.dataset.seal === clean));
+  }
+
+  function renderOverlays() {
+    overlayLayer.innerHTML = "";
+    overlayLayer.classList.toggle("hidden-pins", !state.showPins);
+    const m = state.nightMix;
+    SPOTS.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "hotspot" + (state.selectedSpot === idx ? " selected" : "");
+      btn.dataset.spotIdx = idx;
+      btn.style.left = ((s.dx * (1 - m) + s.nx * m) * STAGE_W) + "px";
+      btn.style.top = ((s.dy * (1 - m) + s.ny * m) * STAGE_H) + "px";
+      btn.innerHTML = `<span class="hotspot-dot"></span><span>${m >= 0.5 ? s.titleNight : s.titleDay}</span>`;
+      btn.addEventListener("click", (e) => { e.stopPropagation(); focusSpot(idx); });
+      overlayLayer.appendChild(btn);
+    });
+    state.seals.forEach((seal, i) => {
+      const el = document.createElement("div");
+      el.className = "placed-seal" + (seal.text.length >= 4 ? " quad" : "");
+      el.style.left = seal.x + "px"; el.style.top = seal.y + "px";
+      el.style.setProperty("--rot", (seal.rot || -2) + "deg");
+      el.title = "点击移除此印"; el.textContent = seal.text;
+      el.addEventListener("click", (e) => { e.stopPropagation(); state.seals.splice(i, 1); renderOverlays(); scheduleSave(); });
+      overlayLayer.appendChild(el);
+    });
+  }
+
+  function updateHotspotPositions() {
+    const m = state.nightMix;
+    overlayLayer.querySelectorAll(".hotspot").forEach(btn => {
+      const idx = Number(btn.dataset.spotIdx), s = SPOTS[idx];
+      if (!s) return;
+      btn.style.left = ((s.dx * (1 - m) + s.nx * m) * STAGE_W) + "px";
+      btn.style.top = ((s.dy * (1 - m) + s.ny * m) * STAGE_H) + "px";
+      const label = btn.querySelector("span:last-child");
+      if (label) label.textContent = m >= 0.5 ? s.titleNight : s.titleDay;
+    });
+  }
+
+  // --- Particle & Atmosphere Canvas ---
+  const mists = Array.from({ length: 8 }, (_, i) => ({
+    x: (i / 8) * STAGE_W, y: 150 + (i % 3) * 86 + Math.random() * 24,
+    rx: 220 + (i % 3) * 78, ry: 28 + (i % 2) * 14, speed: 0.16 + (i % 3) * 0.09, alpha: 0.16 + (i % 3) * 0.05
+  }));
+  const raindrops = Array.from({ length: 240 }, () => ({
+    x: Math.random() * STAGE_W, y: Math.random() * STAGE_H, len: 14 + Math.random() * 16, speed: 6.5 + Math.random() * 4.5
+  }));
+  const ambientFireflies = Array.from({ length: 60 }, () => ({
+    x: 60 + Math.random() * (STAGE_W - 120), y: 80 + Math.random() * (STAGE_H - 180),
+    vx: (Math.random() - 0.5) * 0.25, vy: -0.18 - Math.random() * 0.26, r: 1.8 + Math.random() * 2.6, phase: Math.random() * Math.PI * 2
+  }));
+  const burstFireflies = [], ripples = [];
+
+  function spawnInteraction(stageX, stageY) {
+    ripples.push({ x: stageX, y: stageY, r: 4, maxR: 52, alpha: 0.58 });
+    const tier = INK_TIERS[state.inkLevel] || INK_TIERS[3];
+    if (state.nightMix > 0.25 || state.lanterns) {
+      const count = Math.round((state.nightMix > 0.35 ? 6 : 3) * tier.glowMult);
+      for (let i = 0; i < count; i++) {
+        burstFireflies.push({
+          x: stageX + (Math.random() - 0.5) * 22, y: stageY + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 0.8, vy: -0.45 - Math.random() * 0.68,
+          r: 2.2 + Math.random() * 2.6, phase: Math.random() * Math.PI * 2, life: 1.0
+        });
+      }
+    }
+    pluckGuqin(null, 0.08);
+  }
+
+  let lastTs = performance.now();
+  function tick(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts; const t = ts * 0.001;
+    const tier = INK_TIERS[state.inkLevel] || INK_TIERS[3];
+
+    if (state.targetScale !== null) {
+      const k = 1 - Math.exp(-6.5 * dt);
+      state.scale += (state.targetScale - state.scale) * k;
+      state.tx += (state.targetTx - state.tx) * k;
+      state.ty += (state.targetTy - state.ty) * k;
+      if (Math.abs(state.targetScale - state.scale) < 0.002 && Math.abs(state.targetTx - state.tx) < 0.5 && Math.abs(state.targetTy - state.ty) < 0.5) {
+        state.scale = state.targetScale; state.tx = state.targetTx; state.ty = state.targetTy; state.targetScale = null;
+      }
+      applyStageTransform();
+    } else if (state.autoPan) {
+      const vw = viewport.clientWidth || 480, sw = STAGE_W * state.scale;
+      if (sw > vw + 4) { state.tx += 22 * dt; if (state.tx >= 0) state.tx = Math.min(0, vw - sw); applyStageTransform(); }
+    }
+
+    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+    const m = state.nightMix;
+
+    if (state.weather === "mist" || state.weather === "rain") {
+      const mistBoost = (state.weather === "rain" ? 1.12 : 1.0) * tier.mistMult;
+      for (const ms of mists) {
+        ms.x += ms.speed * (dt * 60); if (ms.x - ms.rx > STAGE_W) ms.x = -ms.rx;
+        const g = ctx.createRadialGradient(ms.x, ms.y, 10, ms.x, ms.y, ms.rx);
+        const a = Math.min(0.40, ms.alpha * mistBoost * (1 - m * 0.55));
+        if (m < 0.5) { g.addColorStop(0, `rgba(248, 244, 232, ${a.toFixed(3)})`); g.addColorStop(1, "rgba(248, 244, 232, 0)"); }
+        else { g.addColorStop(0, `rgba(148, 170, 178, ${(a * 0.72).toFixed(3)})`); g.addColorStop(1, "rgba(21, 26, 28, 0)"); }
+        ctx.save(); ctx.scale(1, ms.ry / ms.rx); ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(ms.x, ms.y * (ms.rx / ms.ry), ms.rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+    }
+
+    if (state.weather === "rain") {
+      ctx.save(); ctx.lineWidth = 1.05;
+      ctx.strokeStyle = m >= 0.5 ? "rgba(184, 204, 210, 0.25)" : "rgba(47, 99, 91, 0.23)";
+      ctx.beginPath();
+      for (let i = 0; i < tier.rainCount; i++) {
+        const r = raindrops[i];
+        r.x -= r.speed * 0.24 * (dt * 60); r.y += r.speed * (dt * 60);
+        if (r.y > STAGE_H) {
+          r.y = -20; r.x = Math.random() * (STAGE_W + 180);
+          if (Math.random() < 0.06) ripples.push({ x: Math.random() * STAGE_W, y: 460 + Math.random() * 250, r: 2, maxR: 22, alpha: 0.28 });
+        }
+        ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - r.len * 0.24, r.y + r.len);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+
+    if (state.lanterns && m > 0.12) {
+      ctx.save(); ctx.globalCompositeOperation = "screen";
+      for (const l of LANTERNS) {
+        const pulse = 0.76 + 0.24 * Math.sin(t * 2.1 + l.phase) * Math.cos(t * 0.9 + l.phase);
+        const alpha = Math.min(1, m * pulse * tier.glowMult);
+        const rad = l.r * (0.92 + 0.14 * pulse) * Math.sqrt(tier.glowMult);
+        const g = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, rad);
+        g.addColorStop(0, `rgba(255, 238, 174, ${(0.58 * alpha).toFixed(3)})`);
+        g.addColorStop(0.4, `rgba(238, 178, 76, ${(0.25 * alpha).toFixed(3)})`);
+        g.addColorStop(1, "rgba(210, 130, 40, 0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(l.x, l.y, rad, 0, Math.PI * 2); ctx.fill();
+        if (l.reflY) {
+          const sway = Math.sin(t * 1.8 + l.phase) * 5;
+          const rg = ctx.createRadialGradient(l.x + sway, l.reflY, 2, l.x + sway, l.reflY, 46);
+          rg.addColorStop(0, `rgba(248, 200, 108, ${(0.34 * alpha).toFixed(3)})`);
+          rg.addColorStop(1, "rgba(220, 150, 58, 0)");
+          ctx.save(); ctx.scale(1, 0.30); ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.arc(l.x + sway, l.reflY / 0.30, 46, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    if ((state.lanterns && m > 0.05) || burstFireflies.length > 0) {
+      ctx.save(); ctx.globalCompositeOperation = "screen";
+      if (state.lanterns && m > 0.05) {
+        for (let i = 0; i < tier.fireflyMax; i++) {
+          const f = ambientFireflies[i];
+          f.x += (f.vx + Math.sin(t * 1.4 + f.phase) * 0.18) * (dt * 60); f.y += f.vy * (dt * 60);
+          if (f.y < 50) { f.y = STAGE_H - 90; f.x = 60 + Math.random() * (STAGE_W - 120); }
+          if (f.x < 40) f.x = STAGE_W - 40; if (f.x > STAGE_W - 40) f.x = 40;
+          const glow = (0.45 + 0.55 * Math.sin(t * 2.4 + f.phase)) * m;
+          const g = ctx.createRadialGradient(f.x, f.y, 0.5, f.x, f.y, f.r * 3.5);
+          g.addColorStop(0, `rgba(255, 246, 204, ${(0.96 * glow).toFixed(3)})`);
+          g.addColorStop(0.4, `rgba(240, 190, 96, ${(0.48 * glow).toFixed(3)})`);
+          g.addColorStop(1, "rgba(215, 148, 52, 0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      for (let i = burstFireflies.length - 1; i >= 0; i--) {
+        const f = burstFireflies[i];
+        f.x += (f.vx + Math.sin(t * 2.0 + f.phase) * 0.22) * (dt * 60); f.y += f.vy * (dt * 60); f.life -= dt * 0.42;
+        if (f.life <= 0) { burstFireflies.splice(i, 1); continue; }
+        const g = ctx.createRadialGradient(f.x, f.y, 0.5, f.x, f.y, f.r * 3.6);
+        g.addColorStop(0, `rgba(255, 246, 204, ${(0.96 * f.life).toFixed(3)})`);
+        g.addColorStop(0.4, `rgba(240, 190, 96, ${(0.50 * f.life).toFixed(3)})`);
+        g.addColorStop(1, "rgba(215, 148, 52, 0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 3.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i]; rp.r += 34 * dt; rp.alpha -= 0.48 * dt;
+      if (rp.alpha <= 0 || rp.r >= rp.maxR) { ripples.splice(i, 1); continue; }
+      ctx.save();
+      ctx.strokeStyle = m >= 0.5 ? `rgba(235, 196, 122, ${rp.alpha.toFixed(3)})` : `rgba(47, 99, 91, ${rp.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.4; ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.44, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  let isDown = false, moved = false, startX = 0, startY = 0, origTx = 0, origTy = 0;
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".hotspot") || e.target.closest(".placed-seal")) return;
+    isDown = true; moved = false; startX = e.clientX; startY = e.clientY; origTx = state.tx; origTy = state.ty;
+    state.targetScale = null; if (!state.stampMode) viewport.classList.add("dragging");
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener("pointermove", (e) => {
+    if (!isDown) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.hypot(dx, dy) > 4) { moved = true; state.autoPan = false; btnAuto.classList.remove("active"); }
+    const c = clampCamera(origTx + dx, origTy + dy, state.scale); state.tx = c.tx; state.ty = c.ty; applyStageTransform();
+  });
+  viewport.addEventListener("pointerup", (e) => {
+    if (!isDown) return; isDown = false; viewport.classList.remove("dragging");
+    if (!moved) {
+      const rect = viewport.getBoundingClientRect();
+      const sx = (e.clientX - rect.left - state.tx) / state.scale, sy = (e.clientY - rect.top - state.ty) / state.scale;
+      if (sx >= 0 && sx <= STAGE_W && sy >= 0 && sy <= STAGE_H) {
+        if (state.stampMode) {
+          state.seals.push({ x: Math.round(sx), y: Math.round(sy), text: state.activeSeal, rot: Number(((Math.random() - 0.5) * 8).toFixed(1)) });
+          if (state.seals.length > 12) state.seals.shift();
+          renderOverlays(); pluckGuqin(293.66, 0.10); scheduleSave();
+        } else spawnInteraction(sx, sy);
+      }
+    }
+  });
+  viewport.addEventListener("wheel", (e) => {
+    e.preventDefault(); state.targetScale = null;
+    const rect = viewport.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const nextScale = Math.max(state.minScale, Math.min(state.maxScale, state.scale * (e.deltaY < 0 ? 1.12 : 0.89)));
+    const ratio = nextScale / state.scale;
+    const c = clampCamera(mx - (mx - state.tx) * ratio, my - (my - state.ty) * ratio, nextScale);
+    state.scale = nextScale; state.tx = c.tx; state.ty = c.ty; applyStageTransform();
+  }, { passive: false });
+
+  function jumpFromMinimap(e) {
+    const rect = minimap.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const vw = viewport.clientWidth || 480, sw = STAGE_W * state.scale;
+    const c = clampCamera(vw * 0.5 - pct * sw, state.ty, state.scale);
+    state.targetScale = null; state.tx = c.tx; state.ty = c.ty; applyStageTransform();
+  }
+  let miniDown = false;
+  minimap.addEventListener("pointerdown", (e) => { miniDown = true; jumpFromMinimap(e); minimap.setPointerCapture(e.pointerId); });
+  minimap.addEventListener("pointermove", (e) => { if (miniDown) jumpFromMinimap(e); });
+  minimap.addEventListener("pointerup", () => { miniDown = false; });
+
+  btnAudio.addEventListener("click", toggleAudio);
+  nightSlider.addEventListener("input", () => { state._userTouchedTheme = true; setNightMix(Number(nightSlider.value) / 100); });
+  lblDay.addEventListener("click", () => { state._userTouchedTheme = true; setNightMix(0); });
+  lblNight.addEventListener("click", () => { state._userTouchedTheme = true; setNightMix(1); });
+  document.querySelectorAll("[data-weather]").forEach(btn => btn.addEventListener("click", () => setWeather(btn.dataset.weather)));
+  document.querySelectorAll(".ink-step").forEach(btn => btn.addEventListener("click", () => setInkLevel(Number(btn.dataset.level))));
+  btnLanterns.addEventListener("click", () => { state.lanterns = !state.lanterns; btnLanterns.classList.toggle("active", state.lanterns); scheduleSave(); });
+  btnAuto.addEventListener("click", () => {
+    state.autoPan = !state.autoPan; btnAuto.classList.toggle("active", state.autoPan);
+    if (state.autoPan) { state.selectedSpot = null; updateInfoCard(); renderOverlays(); }
+  });
+  btnPins.addEventListener("click", () => {
+    state.showPins = !state.showPins; btnPins.classList.toggle("active", state.showPins);
+    overlayLayer.classList.toggle("hidden-pins", !state.showPins);
+  });
+  btnStamp.addEventListener("click", () => {
+    state.stampMode = !state.stampMode; btnStamp.classList.toggle("seal-active", state.stampMode);
+    viewport.classList.toggle("stamping", state.stampMode); stampBar.classList.toggle("open", state.stampMode);
+  });
+  document.querySelectorAll(".stamp-chip").forEach(chip => chip.addEventListener("click", () => setActiveSeal(chip.dataset.seal)));
+
+  function applyCustomSeal() {
+    const val = customSealInput.value.trim().slice(0, 4); if (!val) return;
+    setActiveSeal(val);
+    btnApplyCustomSeal.classList.add("seal-active");
+    setTimeout(() => btnApplyCustomSeal.classList.remove("seal-active"), 550);
+  }
+  btnApplyCustomSeal.addEventListener("click", applyCustomSeal);
+  customSealInput.addEventListener("keydown", (e) => { if (e.key === "Enter") applyCustomSeal(); });
+  btnClearSeals.addEventListener("click", () => { state.seals = []; renderOverlays(); scheduleSave(); });
+  btnReset.addEventListener("click", () => { state.selectedSpot = null; state.autoPan = false; btnAuto.classList.remove("active"); updateInfoCard(); renderOverlays(); resetCamera(false); });
+  btnInfoClose.addEventListener("click", () => { state.selectedSpot = null; updateInfoCard(); renderOverlays(); });
+  btnPrevSpot.addEventListener("click", () => focusSpot(((state.selectedSpot ?? 0) - 1 + SPOTS.length) % SPOTS.length));
+  btnNextSpot.addEventListener("click", () => focusSpot(((state.selectedSpot ?? -1) + 1) % SPOTS.length));
+  btnAskAI.addEventListener("click", () => {
+    if (state.selectedSpot === null) return;
+    const s = SPOTS[state.selectedSpot], isNight = state.nightMix >= 0.5;
+    const title = isNight ? s.titleNight : s.titleDay, mood = isNight ? "汴河灯影上元夜" : "虹桥烟雨春昼";
+    sendRequest("ui/message", {
+      role: "user",
+      content: [{
+        type: "text",
+        text: `我正在《清明上河图》侧边栏赏画，停驻在「${title}」（${mood}意境）。请为这一处景致题一首七言绝句，并简短赏析张择端的宋代界画与市井细节。`
+      }]
+    }).catch(() => {});
+  });
+
+  window.addEventListener("resize", () => {
+    state.minScale = computeMinScale(); if (state.scale < state.minScale) state.scale = state.minScale;
+    const c = clampCamera(state.tx, state.ty, state.scale); state.tx = c.tx; state.ty = c.ty; applyStageTransform();
+  });
+
+  setInkLevel(3, false);
+  setNightMix(1, false);
+  setWeather("rain", false);
+  resetCamera(true);
+  renderOverlays();
+  initMcpBridge();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

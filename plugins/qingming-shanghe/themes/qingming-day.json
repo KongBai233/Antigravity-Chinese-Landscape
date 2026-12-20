@@ -1,0 +1,62 @@
+{
+  "id": "qingming-day",
+  "label": "清明上河",
+  "mode": "light",
+  "seeds": {
+    "background": "#F2EDE0",
+    "foreground": "#242622",
+    "primary": "#2F635B",
+    "primaryForeground": "#FAF6EC",
+    "codeForeground": "#9E392C",
+    "sidebar": "#E8E1D0",
+    "card": "#E6DFCB99",
+    "homeGlow": "#2F635B22",
+    "border": "#73624926",
+    "cardBorder": "#7D6A4E44",
+    "link": "#286058",
+    "success": "#346642",
+    "warning": "#8F5A16",
+    "error": "#A3332A",
+    "sidebarStrong": "#DDD5C0",
+    "cardStrong": "#E9E2CE",
+    "borderStrong": "#6C583E4A",
+    "cardBorderStrong": "#6C583E68"
+  },
+  "syntax": {
+    "comment": "#66675D",
+    "punctuation": "#54564E",
+    "property": "#275E56",
+    "deleted": "#A3332A",
+    "inserted": "#346642",
+    "tag": "#96362B",
+    "constant": "#834F18",
+    "number": "#8A5415",
+    "string": "#316340",
+    "attrName": "#704F1F",
+    "builtin": "#28586B",
+    "operator": "#5D5346",
+    "variable": "#2A2E2A",
+    "attrValue": "#316340",
+    "keyword": "#823446",
+    "function": "#25546A",
+    "className": "#7D4C16",
+    "regex": "#913C28"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/qingming-day-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/qingming-day-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chatColumn": {
+      "src": "assets/qingming-day-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="qmDayEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#85745A" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#85745A" stop-opacity="0.19"/>
+      <stop offset="88%" stop-color="#85745A" stop-opacity="0.19"/>
+      <stop offset="100%" stop-color="#85745A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="qmHill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#768779" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F2EDE0" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="qmJadeWater" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E8F82" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#5E8F82" stop-opacity="0.16"/>
+      <stop offset="78%" stop-color="#5E8F82" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#5E8F82" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="qmColMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBF7EA" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FBF7EA" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .wisp-l { animation: wL 30s ease-in-out infinite; }
+      .wisp-r { animation: wR 36s ease-in-out infinite; }
+      .willow-l { transform-origin: 96px 124px; animation: swayW 8.5s ease-in-out infinite; }
+      .kite-float { animation: kiteBob 6.8s ease-in-out infinite; }
+      .boat-sail { animation: boatRock 7.6s ease-in-out infinite; }
+      .mist-b { animation: mBot 26s ease-in-out infinite; }
+      @keyframes wL { 0%, 100% { transform: translateY(0); opacity: 0.36; } 50% { transform: translateY(22px); opacity: 0.74; } }
+      @keyframes wR { 0%, 100% { transform: translateY(14px); opacity: 0.32; } 50% { transform: translateY(-18px); opacity: 0.70; } }
+      @keyframes swayW { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.8deg); } }
+      @keyframes kiteBob { 0%, 100% { transform: translate(0px, 0px) rotate(-4deg); } 50% { transform: translate(12px, -9px) rotate(4deg); } }
+      @keyframes boatRock { 0%, 100% { transform: translate(0px, 0px) rotate(-0.8deg); } 50% { transform: translate(9px, -2.5px) rotate(1.0deg); } }
+      @keyframes mBot { 0%, 100% { transform: translateX(-28px); opacity: 0.45; } 50% { transform: translateX(34px); opacity: 0.85; } }
+      @media (prefers-reduced-motion: reduce) {
+        .wisp-l, .wisp-r, .willow-l, .kite-float, .boat-sail, .mist-b { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#qmDayEdge)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#qmDayEdge)"/>
+
+  <ellipse class="wisp-l" cx="18" cy="180" rx="22" ry="120" fill="url(#qmColMist)"/>
+  <ellipse class="wisp-r" cx="982" cy="240" rx="22" ry="130" fill="url(#qmColMist)"/>
+
+  <!-- Top-right Song red seal (宋) -->
+  <svg x="944" y="18" width="44" height="44" viewBox="0 0 44 44" preserveAspectRatio="xMaxYMin meet">
+    <g opacity="0.40" fill="none" stroke="#A83A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="22" height="22" rx="3"/>
+      <path d="M15 16 H27 M21 13 V27 M15 21 H27 M18 21 L15 26 M24 21 L27 26"/>
+    </g>
+  </svg>
+
+  <!-- Bottom-anchored UNDISTORTED Rainbow Bridge ("虹桥烟雨") composer backdrop -->
+  <svg x="0" y="715" width="1000" height="285" viewBox="0 0 960 275" preserveAspectRatio="xMidYMax meet">
+    <!-- Soft misty distant hills -->
+    <path d="M 0 182 Q 110 132 230 156 Q 360 128 490 162 Q 640 138 780 154 Q 880 124 960 150 L 960 275 L 0 275 Z" fill="url(#qmHill)"/>
+    <rect x="75" y="182" width="810" height="24" rx="12" fill="url(#qmJadeWater)"/>
+
+    <!-- Left shoulder: swaying weeping willow -->
+    <g class="willow-l" opacity="0.46" stroke="#4D6E55" fill="none" stroke-linecap="round">
+      <path d="M 48 194 Q 76 148 104 124 Q 126 112 152 116" stroke-width="2.5" stroke="#5A5243"/>
+      <path d="M 96 128 Q 84 156 86 184" stroke-width="1.25"/>
+      <path d="M 110 122 Q 102 152 106 180" stroke-width="1.15"/>
+      <path d="M 124 118 Q 120 148 126 174" stroke-width="1.05"/>
+      <path d="M 140 116 Q 140 144 146 168" stroke-width="0.95"/>
+    </g>
+
+    <!-- Floating swallow paper kite (纸鸢轻扬) -->
+    <g class="kite-float" opacity="0.50">
+      <path d="M 294 108 L 310 100 L 304 114 L 298 112 Z" fill="#C48F58" stroke="#6E4E2E" stroke-width="0.9"/>
+      <path d="M 296 112 Q 282 120 272 118" fill="none" stroke="#8C6E4A" stroke-width="0.8"/>
+      <path d="M 306 113 Q 338 134 388 152" fill="none" stroke="#8C7E6A" stroke-width="0.6" stroke-dasharray="3 2"/>
+    </g>
+
+    <!-- Iconic arched wooden Rainbow Bridge (汴水虹桥) centered right above the composer -->
+    <g opacity="0.54" fill="none" stroke="#6E4E32" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Main wooden arch truss -->
+      <path d="M 288 194 Q 445 108 602 194" stroke-width="5.2" stroke="#8C6742"/>
+      <path d="M 298 196 Q 445 118 592 196" stroke-width="2.2" stroke="#6E4E32"/>
+      <!-- Bridge railings -->
+      <path d="M 290 185 Q 445 99 600 185" stroke-width="1.35"/>
+      <path d="M 326 172 V 181 M 364 156 V 165 M 404 145 V 154 M 445 141 V 150 M 486 145 V 154 M 526 156 V 165 M 564 172 V 181" stroke-width="1.15"/>
+      <!-- Tiny stroller with vermilion oil-paper umbrella at crest -->
+      <path d="M 434 134 Q 445 126 456 134 Z" fill="#A83A2E" stroke="#7A2920" stroke-width="0.9"/>
+      <path d="M 445 134 V 146" stroke="#5A4634" stroke-width="1.3"/>
+      <!-- Companion figure -->
+      <circle cx="468" cy="138" r="2.2" fill="#4A5A52" stroke="none"/>
+      <path d="M 468 140 V 149" stroke="#4A5A52" stroke-width="1.6"/>
+    </g>
+
+    <!-- Wooden canal sailboat gently rocking on the right -->
+    <g class="boat-sail" opacity="0.56">
+      <path d="M 656 184 Q 694 194 742 182 L 732 191 Q 694 198 666 191 Z" fill="#6E4E32"/>
+      <path d="M 684 185 Q 700 172 718 184 Z" fill="#9A7852"/>
+      <path d="M 678 184 V 148 Q 698 160 694 181 Z" fill="#FAF4E4" stroke="#7E6548" stroke-width="0.9"/>
+      <!-- Lotus pad accents -->
+      <ellipse cx="758" cy="192" rx="9" ry="3.2" fill="#5D8468" opacity="0.65"/>
+      <ellipse cx="774" cy="195" rx="7" ry="2.5" fill="#5D8468" opacity="0.55"/>
+    </g>
+
+    <ellipse class="mist-b" cx="470" cy="164" rx="230" ry="20" fill="url(#qmColMist)"/>
+  </svg>
+</svg>

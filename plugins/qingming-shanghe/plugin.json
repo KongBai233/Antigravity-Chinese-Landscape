@@ -1,0 +1,14 @@
+{
+  "name": "qingming-shanghe",
+  "displayName": "清明上河",
+  "description": "以北宋张择端《清明上河图》为灵感的昼夜双模式主题插件与可交互赏画侧边栏：昼为宣纸垂柳「虹桥烟雨」，夜为上元玉兰「汴河灯影」，包含输入栏上沿虹桥动态近景与侧边栏汴京长卷漫游、烟火档位条、自定义钤印及雅乐音效。",
+  "version": "1.0.0",
+  "author": "KongBai233",
+  "repository": "https://github.com/KongBai233/Antigravity-Chinese-Landscape",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "在侧边栏打开《清明上河图》互动赏画长卷",
+    "以汴京上元夜烟雨意境展开《清明上河图》，聚焦虹桥灯影",
+    "带我赏析张择端《清明上河图》的虹桥建筑与市井细节"
+  ]
+}

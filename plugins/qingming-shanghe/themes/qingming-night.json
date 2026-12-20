@@ -1,0 +1,62 @@
+{
+  "id": "qingming-night",
+  "label": "清明上河",
+  "mode": "dark",
+  "seeds": {
+    "background": "#151A1C",
+    "foreground": "#E8E2D4",
+    "primary": "#E6B35A",
+    "primaryForeground": "#151A1C",
+    "codeForeground": "#E8BE72",
+    "sidebar": "#101416",
+    "card": "#1C2225B8",
+    "homeGlow": "#E6B35A26",
+    "border": "#E8E2D41E",
+    "cardBorder": "#DFAC583A",
+    "link": "#7BC0B2",
+    "success": "#7DC494",
+    "warning": "#E8B65C",
+    "error": "#E47C70",
+    "sidebarStrong": "#0B0F11",
+    "cardStrong": "#21282C",
+    "borderStrong": "#E8E2D43C",
+    "cardBorderStrong": "#E6B35A5E"
+  },
+  "syntax": {
+    "comment": "#839094",
+    "punctuation": "#A6A8A0",
+    "property": "#7CC0B2",
+    "deleted": "#E47C70",
+    "inserted": "#7DC494",
+    "tag": "#E09080",
+    "constant": "#E5B96C",
+    "number": "#E8B462",
+    "string": "#8EC69C",
+    "attrName": "#D8B276",
+    "builtin": "#7EB9D0",
+    "operator": "#C6BCA8",
+    "variable": "#E5DFD2",
+    "attrValue": "#8EC69C",
+    "keyword": "#DC98A2",
+    "function": "#82BED4",
+    "className": "#EAC478",
+    "regex": "#E29A72"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/qingming-night-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/qingming-night-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chatColumn": {
+      "src": "assets/qingming-night-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

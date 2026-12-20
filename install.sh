@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_PLUGINS_DIR="${SCRIPT_DIR}/plugins"
 TARGET_DIR="${ANTIGRAVITY_PLUGINS_DIR:-${HOME}/.gemini/config/plugins}"
 
-ALL_PLUGINS=("fuchun-shanju" "qianli-jiangshan")
+ALL_PLUGINS=("fuchun-shanju" "qianli-jiangshan" "qingming-shanghe")
 
 if [ "$#" -eq 0 ]; then
   SELECTED=("${ALL_PLUGINS[@]}")
@@ -30,5 +30,5 @@ done
 
 echo ""
 echo "安装完成！打开 Antigravity："
-echo "  1. 在 Customizations / Plugins 中找到「富春山居」或「千里江山」，点击 Themes 卡片上的 Apply 切换主题；"
-echo "  2. 在右侧边栏点击 '+' 菜单选择「富春赏画」或「千里赏画」体验互动长卷。"
+echo "  1. 在 Customizations / Plugins 中找到「富春山居」「千里江山」或「清明上河」，点击 Themes 卡片上的 Apply 切换主题；"
+echo "  2. 在右侧边栏点击 '+' 菜单选择「富春赏画」「千里赏画」或「清明赏画」体验互动长卷。"
