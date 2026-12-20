@@ -9,18 +9,18 @@
     "primaryForeground": "#151817",
     "codeForeground": "#E3BA74",
     "sidebar": "#0F1312",
-    "card": "#1B201E",
-    "homeGlow": "#DBA85B1C",
-    "border": "#E6E0D218",
-    "cardBorder": "#E6E0D222",
+    "card": "#1A1F1D",
+    "homeGlow": "#DBA85B26",
+    "border": "#E6E0D21E",
+    "cardBorder": "#DBA85B38",
     "link": "#7DC0AE",
     "success": "#7BC295",
     "warning": "#E4B15A",
     "error": "#E27A6E",
     "sidebarStrong": "#0B0E0D",
     "cardStrong": "#212725",
-    "borderStrong": "#E6E0D238",
-    "cardBorderStrong": "#E6E0D245"
+    "borderStrong": "#E6E0D23A",
+    "cardBorderStrong": "#DBA85B5C"
   },
   "syntax": {
     "comment": "#828B85",
@@ -51,12 +51,12 @@
     "chat": {
       "src": "assets/fuchun-night-chat.jpg",
       "rendering": "auto",
-      "opacity": 0.94
+      "opacity": 0.96
     },
     "chatColumn": {
       "src": "assets/fuchun-night-column.svg",
       "rendering": "auto",
-      "opacity": 0.92
+      "opacity": 1
     }
   }
 }

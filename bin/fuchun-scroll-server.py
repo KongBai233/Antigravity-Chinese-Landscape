@@ -38,7 +38,7 @@ def load_state(state_file: Path) -> dict:
                 return data
     except Exception as exc:
         print(f"[fuchun-scroll] state load warning: {exc}", file=sys.stderr, flush=True)
-    return {"weather": "mist", "lanterns": True, "seals": []}
+    return {"weather": "mist", "inkLevel": 3, "lanterns": True, "seals": []}
 
 
 def save_state(state_file: Path, payload: dict) -> dict:
@@ -47,6 +47,8 @@ def save_state(state_file: Path, payload: dict) -> dict:
         clean["nightMix"] = max(0.0, min(1.0, float(payload["nightMix"])))
     if payload.get("weather") in ("clear", "mist", "rain"):
         clean["weather"] = payload["weather"]
+    if isinstance(payload.get("inkLevel"), int) and 1 <= payload["inkLevel"] <= 4:
+        clean["inkLevel"] = payload["inkLevel"]
     if isinstance(payload.get("lanterns"), bool):
         clean["lanterns"] = payload["lanterns"]
     seals = payload.get("seals")
@@ -123,6 +125,7 @@ TOOLS = [
             "properties": {
                 "nightMix": {"type": "number"},
                 "weather": {"type": "string", "enum": ["clear", "mist", "rain"]},
+                "inkLevel": {"type": "integer", "minimum": 1, "maximum": 4},
                 "lanterns": {"type": "boolean"},
                 "seals": {"type": "array"},
             },
@@ -171,7 +174,7 @@ def handle_request(req: dict, state_file: Path) -> None:
                 },
                 "serverInfo": {
                     "name": "fuchun-shanju-scroll",
-                    "version": "1.0.0",
+                    "version": "1.2.0",
                 },
             }
         elif method == "ping":

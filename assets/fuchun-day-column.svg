@@ -1,42 +1,150 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
   <defs>
     <linearGradient id="dayEdgeLine" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#8C7E68" stop-opacity="0"/>
-      <stop offset="12%" stop-color="#8C7E68" stop-opacity="0.16"/>
-      <stop offset="88%" stop-color="#8C7E68" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#8C7E68" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#7E6E58" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#7E6E58" stop-opacity="0.18"/>
+      <stop offset="88%" stop-color="#7E6E58" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7E6E58" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dayMtnFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5B7068" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#F2EFE2" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="dayMtnNear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3C544B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4A6158" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="dayWater" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B857B" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#6B857B" stop-opacity="0.14"/>
+      <stop offset="75%" stop-color="#6B857B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#6B857B" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="colMist" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FAF7EE" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#FAF7EE" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FBF8EE" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FBF8EE" stop-opacity="0"/>
     </radialGradient>
     <style>
-      .wisp-l { animation: wispFloatL 32s ease-in-out infinite; }
-      .wisp-r { animation: wispFloatR 38s ease-in-out infinite; }
+      .wisp-l { animation: wispFloatL 30s ease-in-out infinite; }
+      .wisp-r { animation: wispFloatR 36s ease-in-out infinite; }
+      .willow-sway { transform-origin: 86px 128px; animation: swayWillow 9s ease-in-out infinite; }
+      .boat-bob { animation: bobBoat 7.5s ease-in-out infinite; }
+      .water-rip { animation: ripPulse 6.5s ease-in-out infinite; }
+      .col-mist-b { animation: driftBotMist 26s ease-in-out infinite; }
+      .col-birds { animation: flyColBirds 34s linear infinite; }
       @keyframes wispFloatL {
-        0%, 100% { transform: translateY(0px); opacity: 0.35; }
-        50% { transform: translateY(22px); opacity: 0.72; }
+        0%, 100% { transform: translateY(0px); opacity: 0.38; }
+        50% { transform: translateY(24px); opacity: 0.78; }
       }
       @keyframes wispFloatR {
-        0%, 100% { transform: translateY(14px); opacity: 0.30; }
-        50% { transform: translateY(-16px); opacity: 0.65; }
+        0%, 100% { transform: translateY(14px); opacity: 0.34; }
+        50% { transform: translateY(-18px); opacity: 0.72; }
+      }
+      @keyframes swayWillow {
+        0%, 100% { transform: rotate(-2.2deg); }
+        50% { transform: rotate(2.6deg); }
+      }
+      @keyframes bobBoat {
+        0%, 100% { transform: translate(0px, 0px) rotate(-0.8deg); }
+        50% { transform: translate(9px, -2.5px) rotate(0.9deg); }
+      }
+      @keyframes ripPulse {
+        0%, 100% { transform: scaleX(0.92); opacity: 0.25; }
+        50% { transform: scaleX(1.10); opacity: 0.56; }
+      }
+      @keyframes driftBotMist {
+        0%, 100% { transform: translateX(-28px); opacity: 0.45; }
+        50% { transform: translateX(34px); opacity: 0.85; }
+      }
+      @keyframes flyColBirds {
+        0% { transform: translate(30px, 8px); opacity: 0; }
+        12% { opacity: 0.46; }
+        85% { opacity: 0.38; }
+        100% { transform: translate(-220px, -26px); opacity: 0; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .wisp-l, .wisp-r { animation: none !important; }
+        .wisp-l, .wisp-r, .willow-sway, .boat-bob, .water-rip, .col-mist-b, .col-birds {
+          animation: none !important;
+        }
+        .col-birds { opacity: 0.30; }
       }
     </style>
   </defs>
-  <!-- Traditional silk-mounted handscroll vertical hairlines framing the reading column -->
+
+  <!-- Silk-mounted handscroll vertical edge hairlines -->
   <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#dayEdgeLine)"/>
   <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#dayEdgeLine)"/>
-  <!-- Ultra-soft floating edge mist wisps -->
+
+  <!-- Soft upper edge mist wisps -->
   <ellipse class="wisp-l" cx="18" cy="180" rx="22" ry="120" fill="url(#colMist)"/>
   <ellipse class="wisp-r" cx="982" cy="240" rx="22" ry="130" fill="url(#colMist)"/>
-  <!-- Unstretched top-right minimalist vermilion seal motif (闲章) -->
+
+  <!-- Top-right minimalist vermilion seal (闲章) -->
   <svg x="944" y="18" width="44" height="44" viewBox="0 0 44 44" preserveAspectRatio="xMaxYMin meet">
-    <g opacity="0.34" fill="none" stroke="#A63C32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity="0.38" fill="none" stroke="#A3322A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <rect x="10" y="10" width="22" height="22" rx="3"/>
       <path d="M16 15 V27 M26 15 V27 M16 21 H26 M21 15 V19 M21 23 V27"/>
+    </g>
+  </svg>
+
+  <!-- Bottom-anchored composer-framing Fuchun ink-wash widget backdrop (undistorted) -->
+  <svg x="0" y="720" width="1000" height="280" viewBox="0 0 960 270" preserveAspectRatio="xMidYMax meet">
+    <!-- Distant sweeping Fuchun mountain range above the input bar -->
+    <path d="M 0 185 Q 80 124 165 148 Q 255 102 355 152 Q 445 178 555 162 Q 665 112 765 140 Q 855 96 960 144 L 960 270 L 0 270 Z" fill="url(#dayMtnFar)"/>
+    <!-- Closer left & right rocky riverbanks framing the composer shoulders -->
+    <path d="M 0 202 Q 65 158 148 176 Q 212 188 265 210 L 0 218 Z" fill="url(#dayMtnNear)"/>
+    <path d="M 695 206 Q 765 168 848 164 Q 912 158 960 182 L 960 220 L 695 220 Z" fill="url(#dayMtnNear)"/>
+
+    <!-- Calm Fuchun river wash right along the composer's top edge -->
+    <rect x="80" y="178" width="800" height="22" rx="11" fill="url(#dayWater)"/>
+
+    <!-- Left shoulder: swaying weeping willow & ancient pine branch -->
+    <g class="willow-sway" opacity="0.44" stroke="#3B544A" fill="none" stroke-linecap="round">
+      <path d="M 42 192 Q 68 152 92 128 Q 112 114 134 116" stroke-width="2.4"/>
+      <path d="M 86 132 Q 74 156 76 178" stroke-width="1.2"/>
+      <path d="M 98 126 Q 92 154 96 176" stroke-width="1.15"/>
+      <path d="M 112 120 Q 110 148 116 170" stroke-width="1.05"/>
+      <path d="M 126 118 Q 128 142 132 162" stroke-width="0.95"/>
+      <!-- Delicate ink leaf touches -->
+      <ellipse cx="75" cy="155" rx="3.2" ry="1.3" fill="#4E6F62" stroke="none" opacity="0.7"/>
+      <ellipse cx="95" cy="150" rx="3.0" ry="1.2" fill="#4E6F62" stroke="none" opacity="0.7"/>
+      <ellipse cx="114" cy="144" rx="2.8" ry="1.1" fill="#4E6F62" stroke="none" opacity="0.65"/>
+    </g>
+
+    <!-- Right shoulder: scholar's thatched pavilion (松亭) + gnarly pine -->
+    <g opacity="0.42" fill="#3B4D46" stroke="#3B4D46" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Pavilion roof & pillars -->
+      <path d="M 792 150 Q 814 136 836 150 Z" stroke-width="1.2"/>
+      <path d="M 798 150 V 168 M 814 150 V 168 M 830 150 V 168" fill="none" stroke-width="1.3"/>
+      <path d="M 794 168 H 834" fill="none" stroke-width="1.6"/>
+      <!-- Companion pine canopy -->
+      <path d="M 848 172 Q 852 146 864 130 Q 878 122 894 126" fill="none" stroke-width="2.1"/>
+      <ellipse cx="868" cy="126" rx="18" ry="5.5" opacity="0.62" stroke="none"/>
+      <ellipse cx="888" cy="132" rx="14" ry="4.5" opacity="0.54" stroke="none"/>
+      <ellipse cx="852" cy="136" rx="12" ry="4" opacity="0.52" stroke="none"/>
+    </g>
+
+    <!-- Solitary ink-wash fishing skiff gently bobbing just above the input bar -->
+    <g class="boat-bob" opacity="0.52">
+      <!-- Hull -->
+      <path d="M 556 176 Q 586 184 622 175 L 614 182 Q 586 188 564 182 Z" fill="#37433E"/>
+      <!-- Bamboo canopy -->
+      <path d="M 578 177 Q 589 166 602 176 Z" fill="#5D6B62"/>
+      <!-- Fisherman with straw hat & rod -->
+      <path d="M 566 173 L 574 173 L 570 169 Z" fill="#37433E"/>
+      <path d="M 570 173 V 178" stroke="#37433E" stroke-width="1.3"/>
+      <path d="M 568 175 L 552 167" stroke="#4D5953" stroke-width="0.9"/>
+      <!-- Subtle water reflection -->
+      <ellipse class="water-rip" cx="589" cy="187" rx="34" ry="2.2" fill="none" stroke="#4D665C" stroke-width="0.9"/>
+    </g>
+
+    <!-- Drifting low mist ribbon across the river horizon -->
+    <ellipse class="col-mist-b" cx="460" cy="158" rx="220" ry="20" fill="url(#colMist)"/>
+
+    <!-- Gliding distant ink swallows/egrets -->
+    <g class="col-birds" fill="none" stroke="#42504A" stroke-width="1.25" stroke-linecap="round">
+      <path d="M 650 96 Q 655 91 660 95 Q 665 91 670 96"/>
+      <path d="M 678 106 Q 682 102 686 105 Q 690 102 694 106" stroke-width="1.05"/>
     </g>
   </svg>
 </svg>
