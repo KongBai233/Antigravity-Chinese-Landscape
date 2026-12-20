@@ -1,0 +1,62 @@
+{
+  "id": "qianli-night",
+  "label": "千里江山",
+  "mode": "dark",
+  "seeds": {
+    "background": "#101920",
+    "foreground": "#E6E2D4",
+    "primary": "#E0B45A",
+    "primaryForeground": "#101820",
+    "codeForeground": "#74C4B6",
+    "sidebar": "#0C1319",
+    "card": "#16222CB8",
+    "homeGlow": "#E0B45A26",
+    "border": "#E6E2D41E",
+    "cardBorder": "#D8AC5A38",
+    "link": "#74BDE0",
+    "success": "#70C49F",
+    "warning": "#E6B85C",
+    "error": "#E47D72",
+    "sidebarStrong": "#080E13",
+    "cardStrong": "#1B2934",
+    "borderStrong": "#E6E2D43C",
+    "cardBorderStrong": "#E0B45A5C"
+  },
+  "syntax": {
+    "comment": "#7D919C",
+    "punctuation": "#A2AEB2",
+    "property": "#70C2B5",
+    "deleted": "#E47D72",
+    "inserted": "#70C49F",
+    "tag": "#E09282",
+    "constant": "#E5BA6A",
+    "number": "#E8B660",
+    "string": "#82C8A6",
+    "attrName": "#D8B376",
+    "builtin": "#76BEE0",
+    "operator": "#C4BDB0",
+    "variable": "#E4E0D4",
+    "attrValue": "#82C8A6",
+    "keyword": "#D99AA8",
+    "function": "#7CC2E2",
+    "className": "#ECC476",
+    "regex": "#E29B74"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/qianli-night-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/qianli-night-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chatColumn": {
+      "src": "assets/qianli-night-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

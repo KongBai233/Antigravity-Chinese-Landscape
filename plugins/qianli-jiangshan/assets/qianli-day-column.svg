@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="qDayEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8A724E" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#8A724E" stop-opacity="0.20"/>
+      <stop offset="88%" stop-color="#8A724E" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#8A724E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="qAzuriteFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E5272" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#2E715A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#B0814A" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="qEmeraldNear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A4B69" stop-opacity="0.30"/>
+      <stop offset="52%" stop-color="#2C6C54" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#9E6E3C" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="qRiver" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A857C" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#4A857C" stop-opacity="0.16"/>
+      <stop offset="75%" stop-color="#4A857C" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#4A857C" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="qColMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7F2E2" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#F7F2E2" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .qw-l { animation: qwFloatL 30s ease-in-out infinite; }
+      .qw-r { animation: qwFloatR 36s ease-in-out infinite; }
+      .q-sail { animation: qSailBob 8s ease-in-out infinite; }
+      .q-mist-b { animation: qBotMist 26s ease-in-out infinite; }
+      .q-cbirds { animation: qColBirds 34s linear infinite; }
+      @keyframes qwFloatL {
+        0%, 100% { transform: translateY(0px); opacity: 0.36; }
+        50% { transform: translateY(22px); opacity: 0.76; }
+      }
+      @keyframes qwFloatR {
+        0%, 100% { transform: translateY(14px); opacity: 0.34; }
+        50% { transform: translateY(-18px); opacity: 0.72; }
+      }
+      @keyframes qSailBob {
+        0%, 100% { transform: translate(0px, 0px) rotate(-0.8deg); }
+        50% { transform: translate(10px, -2.5px) rotate(1.0deg); }
+      }
+      @keyframes qBotMist {
+        0%, 100% { transform: translateX(-30px); opacity: 0.48; }
+        50% { transform: translateX(36px); opacity: 0.86; }
+      }
+      @keyframes qColBirds {
+        0% { transform: translate(32px, 8px); opacity: 0; }
+        12% { opacity: 0.48; }
+        85% { opacity: 0.40; }
+        100% { transform: translate(-230px, -26px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .qw-l, .qw-r, .q-sail, .q-mist-b, .q-cbirds { animation: none !important; }
+        .q-cbirds { opacity: 0.30; }
+      }
+    </style>
+  </defs>
+
+  <!-- Antique Song silk scroll edge hairlines -->
+  <rect x="1.5" y="0" width="1.2" height="1000" fill="url(#qDayEdge)"/>
+  <rect x="997.3" y="0" width="1.2" height="1000" fill="url(#qDayEdge)"/>
+
+  <ellipse class="qw-l" cx="18" cy="180" rx="22" ry="120" fill="url(#qColMist)"/>
+  <ellipse class="qw-r" cx="982" cy="240" rx="22" ry="130" fill="url(#qColMist)"/>
+
+  <!-- Top-right minimalist Song vermilion seal -->
+  <svg x="944" y="18" width="44" height="44" viewBox="0 0 44 44" preserveAspectRatio="xMaxYMin meet">
+    <g opacity="0.40" fill="none" stroke="#A8382C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="22" height="22" rx="3"/>
+      <path d="M15 16 H27 M21 13 V27 M15 21 H27 M18 21 L15 26 M24 21 L27 26"/>
+    </g>
+  </svg>
+
+  <!-- Bottom-anchored UNDISTORTED Qianli blue-green composer backdrop -->
+  <svg x="0" y="720" width="1000" height="280" viewBox="0 0 960 270" preserveAspectRatio="xMidYMax meet">
+    <!-- Layered azurite & malachite peaks -->
+    <path d="M 0 184 Q 72 114 148 144 Q 235 88 332 148 Q 435 178 552 160 Q 652 102 745 138 Q 842 82 960 138 L 960 270 L 0 270 Z" fill="url(#qAzuriteFar)"/>
+    <path d="M 0 202 Q 66 146 154 170 Q 218 186 270 212 L 0 218 Z" fill="url(#qEmeraldNear)"/>
+    <path d="M 692 206 Q 765 154 854 152 Q 912 148 960 176 L 960 220 L 692 220 Z" fill="url(#qEmeraldNear)"/>
+
+    <rect x="85" y="178" width="790" height="22" rx="11" fill="url(#qRiver)"/>
+
+    <!-- Iconic Northern Song wooden stilt bridge (长桥卧波) framing left-center above input bar -->
+    <g opacity="0.46" fill="none" stroke="#7A4C2C" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 272 184 Q 368 154 464 184" stroke-width="2.6"/>
+      <path d="M 278 178 Q 368 150 458 178" stroke-width="1.2"/>
+      <!-- Bridge pavilion at crest -->
+      <path d="M 350 154 Q 368 142 386 154 Z" fill="#8C3E30" stroke="#6E3528" stroke-width="1"/>
+      <path d="M 356 154 V 166 M 380 154 V 166" stroke-width="1.2"/>
+      <!-- Wooden stilts -->
+      <path d="M 304 177 V 192 M 332 170 V 192 M 368 166 V 192 M 404 170 V 192 M 432 177 V 192" stroke-width="1.4"/>
+    </g>
+
+    <!-- Right shoulder: waterside Song pavilion & pine -->
+    <g opacity="0.44" fill="#234F5B" stroke="#234F5B" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 792 148 Q 816 132 840 148 Z" fill="#9A3F32" stroke="#6F3128" stroke-width="1.1"/>
+      <path d="M 798 148 V 167 M 816 148 V 167 M 834 148 V 167" fill="none" stroke="#6D4A32" stroke-width="1.3"/>
+      <path d="M 852 170 Q 858 142 872 126 Q 888 118 906 124" fill="none" stroke="#2B5248" stroke-width="2.0"/>
+      <ellipse cx="876" cy="122" rx="18" ry="5.5" fill="#2B5D50" opacity="0.64" stroke="none"/>
+      <ellipse cx="896" cy="129" rx="14" ry="4.5" fill="#2B5D50" opacity="0.54" stroke="none"/>
+    </g>
+
+    <!-- Gliding white-sailed skiff (江上归帆) -->
+    <g class="q-sail" opacity="0.52">
+      <path d="M 564 178 Q 592 185 624 177 L 616 183 Q 592 188 571 183 Z" fill="#5A4634"/>
+      <path d="M 594 178 V 150 Q 608 162 606 176 Z" fill="#F8F3E4" stroke="#6E5A46" stroke-width="0.9"/>
+      <ellipse cx="594" cy="188" rx="30" ry="2.2" fill="none" stroke="#3C6B63" stroke-width="0.9" opacity="0.6"/>
+    </g>
+
+    <!-- Drifting Song silk valley mist -->
+    <ellipse class="q-mist-b" cx="480" cy="154" rx="225" ry="20" fill="url(#qColMist)"/>
+
+    <!-- Distant cranes -->
+    <g class="q-cbirds" fill="none" stroke="#1E4D6B" stroke-width="1.25" stroke-linecap="round">
+      <path d="M 655 96 Q 660 91 665 95 Q 670 91 675 96"/>
+      <path d="M 684 106 Q 688 102 692 105 Q 696 102 700 106" stroke-width="1.05"/>
+    </g>
+  </svg>
+</svg>

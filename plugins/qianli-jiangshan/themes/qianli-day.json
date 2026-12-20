@@ -1,0 +1,62 @@
+{
+  "id": "qianli-day",
+  "label": "千里江山",
+  "mode": "light",
+  "seeds": {
+    "background": "#ECE6D2",
+    "foreground": "#1D272E",
+    "primary": "#1E526E",
+    "primaryForeground": "#F8F4E6",
+    "codeForeground": "#993A2B",
+    "sidebar": "#E2DAC2",
+    "card": "#E1D8BE99",
+    "homeGlow": "#1E526E22",
+    "border": "#74614426",
+    "cardBorder": "#7F684744",
+    "link": "#1E5773",
+    "success": "#246349",
+    "warning": "#8A5414",
+    "error": "#A3332A",
+    "sidebarStrong": "#D8CEB2",
+    "cardStrong": "#E4DBC2",
+    "borderStrong": "#6C56384A",
+    "cardBorderStrong": "#6C563868"
+  },
+  "syntax": {
+    "comment": "#5F665E",
+    "punctuation": "#4B565C",
+    "property": "#1E586B",
+    "deleted": "#A3332A",
+    "inserted": "#246349",
+    "tag": "#96382B",
+    "constant": "#804C16",
+    "number": "#8A5212",
+    "string": "#246148",
+    "attrName": "#6E4B1D",
+    "builtin": "#1D5173",
+    "operator": "#5A5042",
+    "variable": "#222E35",
+    "attrValue": "#246148",
+    "keyword": "#7C344A",
+    "function": "#1B4E70",
+    "className": "#7B4A14",
+    "regex": "#913C26"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/qianli-day-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/qianli-day-chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chatColumn": {
+      "src": "assets/qianli-day-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
